@@ -1,0 +1,5866 @@
+openapi: 3.0.3
+info:
+  title: KNUE CMS Common Feature API
+  version: 0.1.0
+  description: 한국교원대학교 교수업적평가시스템 공통기능 1차 REST API contract
+servers:
+- url: /
+security:
+- sessionCookie: []
+paths:
+  /api/health:
+    get:
+      operationId: getHealth
+      summary: Backend health and Flyway/database readiness
+      x-related-requirements:
+      - REQ-004
+      - REQ-001
+      - REQ-002
+      - REQ-003
+      - REQ-005
+      - REQ-006
+      - REQ-007
+      - REQ-008
+      - REQ-009
+      - REQ-010
+      - REQ-146
+      - REQ-147
+      - REQ-148
+      - REQ-149
+      - REQ-150
+      - REQ-151
+      - REQ-152
+      - REQ-153
+      - REQ-154
+      - REQ-155
+      - REQ-156
+      - REQ-157
+      - REQ-158
+      - REQ-159
+      - REQ-160
+      responses:
+        '200':
+          description: Health check success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids: []
+      x-business-rules:
+      - 공통기능 1차 scope와 기술 실행 계약이 배포 산출물에서 활성인지 검증한다.
+      - Backend, frontend, PostgreSQL, Flyway, Docker Compose 필수 산출물과 /api/health 계약을 함께 확인한다.
+  /api/admin/users:
+    get:
+      operationId: listUsers
+      summary: 사용자 관리
+      x-related-requirements:
+      - REQ-115
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      x-related-fr:
+      - CMN-FR-001
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-001
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+  /api/admin/users/{userId}/system-use:
+    patch:
+      operationId: updateUserSystemUse
+      summary: 사용자 관리
+      x-related-requirements:
+      - REQ-115
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      x-related-fr:
+      - CMN-FR-001
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify updateUserSystemUse contract'
+      - 'auth: verify updateUserSystemUse contract'
+      - 'validation: verify updateUserSystemUse contract'
+      - 'business: verify updateUserSystemUse contract'
+      - 'side-effect: verify updateUserSystemUse contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-001
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+  /api/admin/organizations:
+    get:
+      operationId: listOrganizations
+      summary: 조직 관리
+      x-related-requirements:
+      - REQ-116
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      x-related-fr:
+      - CMN-FR-002
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-002
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+  /api/admin/organizations/{organizationCode}/relationships:
+    put:
+      operationId: updateOrganizationRelationship
+      summary: 조직 관리
+      x-related-requirements:
+      - REQ-116
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      x-related-fr:
+      - CMN-FR-002
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify updateOrganizationRelationship contract'
+      - 'auth: verify updateOrganizationRelationship contract'
+      - 'validation: verify updateOrganizationRelationship contract'
+      - 'business: verify updateOrganizationRelationship contract'
+      - 'side-effect: verify updateOrganizationRelationship contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-002
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+  /api/admin/appointments:
+    get:
+      operationId: listAppointments
+      summary: 보직 관리
+      x-related-requirements:
+      - REQ-117
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      x-related-fr:
+      - CMN-FR-003
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-003
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+    post:
+      operationId: createAppointment
+      summary: 보직 관리
+      x-related-requirements:
+      - REQ-117
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      x-related-fr:
+      - CMN-FR-003
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createAppointment contract'
+      - 'auth: verify createAppointment contract'
+      - 'validation: verify createAppointment contract'
+      - 'business: verify createAppointment contract'
+      - 'side-effect: verify createAppointment contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-003
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+  /api/admin/roles:
+    get:
+      operationId: listRoles
+      summary: 역할 관리
+      x-related-requirements:
+      - REQ-118
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      x-related-fr:
+      - CMN-FR-005
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-005
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+  /api/admin/roles/{roleCode}:
+    put:
+      operationId: updateRole
+      summary: 역할 관리
+      x-related-requirements:
+      - REQ-118
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      x-related-fr:
+      - CMN-FR-005
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify updateRole contract'
+      - 'auth: verify updateRole contract'
+      - 'validation: verify updateRole contract'
+      - 'business: verify updateRole contract'
+      - 'side-effect: verify updateRole contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-005
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+  /api/admin/user-roles:
+    get:
+      operationId: listUserRoles
+      summary: 사용자 역할 관리
+      x-related-requirements:
+      - REQ-119
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      x-related-fr:
+      - CMN-FR-006
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-006
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+    post:
+      operationId: assignUserRole
+      summary: 사용자 역할 관리
+      x-related-requirements:
+      - REQ-119
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      x-related-fr:
+      - CMN-FR-006
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify assignUserRole contract'
+      - 'auth: verify assignUserRole contract'
+      - 'validation: verify assignUserRole contract'
+      - 'business: verify assignUserRole contract'
+      - 'side-effect: verify assignUserRole contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-006
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+  /api/admin/menu-permissions:
+    get:
+      operationId: listMenuPermissions
+      summary: 메뉴 권한 관리
+      x-related-requirements:
+      - REQ-120
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      x-related-fr:
+      - CMN-FR-007
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-007
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+    put:
+      operationId: saveMenuPermissions
+      summary: 메뉴 권한 관리
+      x-related-requirements:
+      - REQ-120
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      x-related-fr:
+      - CMN-FR-007
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify saveMenuPermissions contract'
+      - 'auth: verify saveMenuPermissions contract'
+      - 'validation: verify saveMenuPermissions contract'
+      - 'business: verify saveMenuPermissions contract'
+      - 'side-effect: verify saveMenuPermissions contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-007
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+  /api/admin/feature-permissions:
+    get:
+      operationId: listFeaturePermissions
+      summary: 기능 권한 관리
+      x-related-requirements:
+      - REQ-121
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      x-related-fr:
+      - CMN-FR-008
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-008
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+    put:
+      operationId: saveFeaturePermissions
+      summary: 기능 권한 관리
+      x-related-requirements:
+      - REQ-121
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      x-related-fr:
+      - CMN-FR-008
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify saveFeaturePermissions contract'
+      - 'auth: verify saveFeaturePermissions contract'
+      - 'validation: verify saveFeaturePermissions contract'
+      - 'business: verify saveFeaturePermissions contract'
+      - 'side-effect: verify saveFeaturePermissions contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-008
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+  /api/admin/data-scope-permissions:
+    get:
+      operationId: listDataScopePermissions
+      summary: 데이터 범위 권한
+      x-related-requirements:
+      - REQ-122
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      x-related-fr:
+      - CMN-FR-009
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-009
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+    put:
+      operationId: saveDataScopePermissions
+      summary: 데이터 범위 권한
+      x-related-requirements:
+      - REQ-122
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      x-related-fr:
+      - CMN-FR-009
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify saveDataScopePermissions contract'
+      - 'auth: verify saveDataScopePermissions contract'
+      - 'validation: verify saveDataScopePermissions contract'
+      - 'business: verify saveDataScopePermissions contract'
+      - 'side-effect: verify saveDataScopePermissions contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-009
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+  /api/admin/period-permissions:
+    get:
+      operationId: listPeriodPermissions
+      summary: 기간별 권한 관리
+      x-related-requirements:
+      - REQ-123
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      x-related-fr:
+      - CMN-FR-010
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-010
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+    put:
+      operationId: savePeriodPermissions
+      summary: 기간별 권한 관리
+      x-related-requirements:
+      - REQ-123
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      x-related-fr:
+      - CMN-FR-010
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify savePeriodPermissions contract'
+      - 'auth: verify savePeriodPermissions contract'
+      - 'validation: verify savePeriodPermissions contract'
+      - 'business: verify savePeriodPermissions contract'
+      - 'side-effect: verify savePeriodPermissions contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-010
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+  /api/admin/menu-structure:
+    get:
+      operationId: getMenuStructure
+      summary: 메뉴 구조 관리
+      x-related-requirements:
+      - REQ-124
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      x-related-fr:
+      - CMN-FR-013
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-013
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+  /api/admin/menu-structure/order:
+    put:
+      operationId: reorderMenuStructure
+      summary: 메뉴 구조 관리
+      x-related-requirements:
+      - REQ-124
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      x-related-fr:
+      - CMN-FR-013
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify reorderMenuStructure contract'
+      - 'auth: verify reorderMenuStructure contract'
+      - 'validation: verify reorderMenuStructure contract'
+      - 'business: verify reorderMenuStructure contract'
+      - 'side-effect: verify reorderMenuStructure contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-013
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+  /api/admin/menu-items:
+    get:
+      operationId: listMenuItems
+      summary: 메뉴 정보 관리
+      x-related-requirements:
+      - REQ-125
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      x-related-fr:
+      - CMN-FR-014
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-014
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+  /api/admin/menu-items/{menuId}:
+    put:
+      operationId: updateMenuItem
+      summary: 메뉴 정보 관리
+      x-related-requirements:
+      - REQ-125
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      x-related-fr:
+      - CMN-FR-014
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify updateMenuItem contract'
+      - 'auth: verify updateMenuItem contract'
+      - 'validation: verify updateMenuItem contract'
+      - 'business: verify updateMenuItem contract'
+      - 'side-effect: verify updateMenuItem contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-014
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+  /api/admin/code-groups:
+    get:
+      operationId: listCodeGroups
+      summary: 코드그룹 관리
+      x-related-requirements:
+      - REQ-126
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      x-related-fr:
+      - CMN-FR-016
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-016
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+    post:
+      operationId: createCodeGroup
+      summary: 코드그룹 관리
+      x-related-requirements:
+      - REQ-126
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      x-related-fr:
+      - CMN-FR-016
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createCodeGroup contract'
+      - 'auth: verify createCodeGroup contract'
+      - 'validation: verify createCodeGroup contract'
+      - 'business: verify createCodeGroup contract'
+      - 'side-effect: verify createCodeGroup contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-016
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+  /api/admin/code-groups/{groupId}/codes:
+    get:
+      operationId: listCodes
+      summary: 상세코드 관리
+      x-related-requirements:
+      - REQ-127
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      x-related-fr:
+      - CMN-FR-017
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-017
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+    post:
+      operationId: createCode
+      summary: 상세코드 관리
+      x-related-requirements:
+      - REQ-127
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      x-related-fr:
+      - CMN-FR-017
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createCode contract'
+      - 'auth: verify createCode contract'
+      - 'validation: verify createCode contract'
+      - 'business: verify createCode contract'
+      - 'side-effect: verify createCode contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-017
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+  /api/admin/system-settings:
+    get:
+      operationId: listSystemSettings
+      summary: 공통 환경설정
+      x-related-requirements:
+      - REQ-128
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      x-related-fr:
+      - CMN-FR-019
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-019
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+  /api/admin/system-settings/{settingKey}:
+    put:
+      operationId: updateSystemSetting
+      summary: 공통 환경설정
+      x-related-requirements:
+      - REQ-128
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      x-related-fr:
+      - CMN-FR-019
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify updateSystemSetting contract'
+      - 'auth: verify updateSystemSetting contract'
+      - 'validation: verify updateSystemSetting contract'
+      - 'business: verify updateSystemSetting contract'
+      - 'side-effect: verify updateSystemSetting contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-019
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+  /api/admin/base-years:
+    get:
+      operationId: getBaseYears
+      summary: 기준연도 관리
+      x-related-requirements:
+      - REQ-129
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      x-related-fr:
+      - CMN-FR-020
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-020
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+    put:
+      operationId: updateBaseYears
+      summary: 기준연도 관리
+      x-related-requirements:
+      - REQ-129
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      x-related-fr:
+      - CMN-FR-020
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify updateBaseYears contract'
+      - 'auth: verify updateBaseYears contract'
+      - 'validation: verify updateBaseYears contract'
+      - 'business: verify updateBaseYears contract'
+      - 'side-effect: verify updateBaseYears contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-020
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+  /api/evaluation/areas:
+    get:
+      operationId: listEvaluationAreas
+      summary: 평가영역 관리
+      x-related-requirements:
+      - REQ-130
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-026
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-026
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createEvaluationArea
+      summary: 평가영역 관리
+      x-related-requirements:
+      - REQ-130
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-026
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createEvaluationArea contract'
+      - 'auth: verify createEvaluationArea contract'
+      - 'validation: verify createEvaluationArea contract'
+      - 'business: verify createEvaluationArea contract'
+      - 'side-effect: verify createEvaluationArea contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-026
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/evaluation/items:
+    get:
+      operationId: listEvaluationItems
+      summary: 평가항목 관리
+      x-related-requirements:
+      - REQ-131
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-027
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-027
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createEvaluationItem
+      summary: 평가항목 관리
+      x-related-requirements:
+      - REQ-131
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-027
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createEvaluationItem contract'
+      - 'auth: verify createEvaluationItem contract'
+      - 'validation: verify createEvaluationItem contract'
+      - 'business: verify createEvaluationItem contract'
+      - 'side-effect: verify createEvaluationItem contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-027
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/evaluation/elements:
+    get:
+      operationId: listEvaluationElements
+      summary: 평가요소 관리
+      x-related-requirements:
+      - REQ-132
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-028
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-028
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createEvaluationElement
+      summary: 평가요소 관리
+      x-related-requirements:
+      - REQ-132
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-028
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createEvaluationElement contract'
+      - 'auth: verify createEvaluationElement contract'
+      - 'validation: verify createEvaluationElement contract'
+      - 'business: verify createEvaluationElement contract'
+      - 'side-effect: verify createEvaluationElement contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-028
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/evaluation/management-items:
+    get:
+      operationId: listManagementItems
+      summary: 관리항목 관리
+      x-related-requirements:
+      - REQ-133
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-029
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-029
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createManagementItem
+      summary: 관리항목 관리
+      x-related-requirements:
+      - REQ-133
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-029
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createManagementItem contract'
+      - 'auth: verify createManagementItem contract'
+      - 'validation: verify createManagementItem contract'
+      - 'business: verify createManagementItem contract'
+      - 'side-effect: verify createManagementItem contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-029
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/evaluation/score-rules:
+    get:
+      operationId: listScoreRules
+      summary: 평가점수 관리
+      x-related-requirements:
+      - REQ-134
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-030
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-030
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createScoreRule
+      summary: 평가점수 관리
+      x-related-requirements:
+      - REQ-134
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-030
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createScoreRule contract'
+      - 'auth: verify createScoreRule contract'
+      - 'validation: verify createScoreRule contract'
+      - 'business: verify createScoreRule contract'
+      - 'side-effect: verify createScoreRule contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-030
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/evaluation/allocation-rates:
+    get:
+      operationId: listAllocationRates
+      summary: 참여구분·배분율 관리
+      x-related-requirements:
+      - REQ-135
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-031
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-031
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createAllocationRate
+      summary: 참여구분·배분율 관리
+      x-related-requirements:
+      - REQ-135
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-031
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createAllocationRate contract'
+      - 'auth: verify createAllocationRate contract'
+      - 'validation: verify createAllocationRate contract'
+      - 'business: verify createAllocationRate contract'
+      - 'side-effect: verify createAllocationRate contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-031
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/evaluation/formula-versions:
+    get:
+      operationId: listFormulaVersions
+      summary: 계산식 관리
+      x-related-requirements:
+      - REQ-136
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-032
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-032
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createFormulaVersion
+      summary: 계산식 관리
+      x-related-requirements:
+      - REQ-136
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-032
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createFormulaVersion contract'
+      - 'auth: verify createFormulaVersion contract'
+      - 'validation: verify createFormulaVersion contract'
+      - 'business: verify createFormulaVersion contract'
+      - 'side-effect: verify createFormulaVersion contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-032
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/evaluation/evaluation-dates:
+    get:
+      operationId: listEvaluationDates
+      summary: 평가일자 관리
+      x-related-requirements:
+      - REQ-137
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-033
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-033
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createEvaluationDate
+      summary: 평가일자 관리
+      x-related-requirements:
+      - REQ-137
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-033
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createEvaluationDate contract'
+      - 'auth: verify createEvaluationDate contract'
+      - 'validation: verify createEvaluationDate contract'
+      - 'business: verify createEvaluationDate contract'
+      - 'side-effect: verify createEvaluationDate contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-033
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/evaluation/input-periods:
+    get:
+      operationId: listInputPeriods
+      summary: 입력기간 관리
+      x-related-requirements:
+      - REQ-138
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-034
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-034
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createInputPeriod
+      summary: 입력기간 관리
+      x-related-requirements:
+      - REQ-138
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-034
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createInputPeriod contract'
+      - 'auth: verify createInputPeriod contract'
+      - 'validation: verify createInputPeriod contract'
+      - 'business: verify createInputPeriod contract'
+      - 'side-effect: verify createInputPeriod contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-034
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/evaluation/modification-periods:
+    get:
+      operationId: listModificationPeriods
+      summary: 수정기간 관리
+      x-related-requirements:
+      - REQ-139
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-035
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-035
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createModificationPeriod
+      summary: 수정기간 관리
+      x-related-requirements:
+      - REQ-139
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-035
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createModificationPeriod contract'
+      - 'auth: verify createModificationPeriod contract'
+      - 'validation: verify createModificationPeriod contract'
+      - 'business: verify createModificationPeriod contract'
+      - 'side-effect: verify createModificationPeriod contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-035
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/evaluation/objection-periods:
+    get:
+      operationId: listObjectionPeriods
+      summary: 이의신청기간 관리
+      x-related-requirements:
+      - REQ-140
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-036
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-036
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createObjectionPeriod
+      summary: 이의신청기간 관리
+      x-related-requirements:
+      - REQ-140
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-036
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createObjectionPeriod contract'
+      - 'auth: verify createObjectionPeriod contract'
+      - 'validation: verify createObjectionPeriod contract'
+      - 'business: verify createObjectionPeriod contract'
+      - 'side-effect: verify createObjectionPeriod contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-036
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/evaluation/result-periods:
+    get:
+      operationId: listResultPeriods
+      summary: 결과조회기간 관리
+      x-related-requirements:
+      - REQ-141
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-037
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-037
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createResultPeriod
+      summary: 결과조회기간 관리
+      x-related-requirements:
+      - REQ-141
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-037
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createResultPeriod contract'
+      - 'auth: verify createResultPeriod contract'
+      - 'validation: verify createResultPeriod contract'
+      - 'business: verify createResultPeriod contract'
+      - 'side-effect: verify createResultPeriod contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-037
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/evaluation/chair-confirmation-periods:
+    get:
+      operationId: listChairConfirmationPeriods
+      summary: 학과장 확인기간 관리
+      x-related-requirements:
+      - REQ-142
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-038
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-038
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createChairConfirmationPeriod
+      summary: 학과장 확인기간 관리
+      x-related-requirements:
+      - REQ-142
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-038
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createChairConfirmationPeriod contract'
+      - 'auth: verify createChairConfirmationPeriod contract'
+      - 'validation: verify createChairConfirmationPeriod contract'
+      - 'business: verify createChairConfirmationPeriod contract'
+      - 'side-effect: verify createChairConfirmationPeriod contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-038
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/evaluation/exception-periods:
+    get:
+      operationId: listExceptionPeriods
+      summary: 예외기간 관리
+      x-related-requirements:
+      - REQ-143
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-039
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-039
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+    post:
+      operationId: createExceptionPeriod
+      summary: 예외기간 관리
+      x-related-requirements:
+      - REQ-143
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      x-related-fr:
+      - CMN-FR-039
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createExceptionPeriod contract'
+      - 'auth: verify createExceptionPeriod contract'
+      - 'validation: verify createExceptionPeriod contract'
+      - 'business: verify createExceptionPeriod contract'
+      - 'side-effect: verify createExceptionPeriod contract'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-039
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-501
+      - CMN-502
+      - CMN-503
+      - CMN-504
+      - CMN-505
+      - CMN-506
+  /api/operations/status-codes:
+    get:
+      operationId: listStatusCodes
+      summary: 상태코드 관리
+      x-related-requirements:
+      - REQ-144
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-019
+      - REQ-020
+      - REQ-021
+      - REQ-022
+      - REQ-023
+      - REQ-024
+      x-related-fr:
+      - CMN-FR-040
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-040
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-201
+      - CMN-202
+      - CMN-203
+      - CMN-204
+      - CMN-205
+      - CMN-206
+      x-state-transitions: &id001
+      - from: DRAFT
+        to: CONFIRMED
+        trigger: confirm
+        guard: R09 권한, 필수 상태코드/전이 검증, 변경사유 필수
+      - from: CONFIRMED
+        to: DRAFT
+        trigger: create-next-version
+        guard: 확정 row 직접 수정 금지, 새 version 생성만 허용
+      - from: DRAFT
+        to: DISCARDED
+        trigger: discard
+        guard: R09 권한과 변경사유 필수
+      x-business-rules:
+      - 상태코드와 상태전이는 CMN-201~206의 허용 상태와 전이 경로를 기준으로 관리한다.
+      - CONFIRMED 상태정의/전이규칙은 직접 수정하지 않고 새 DRAFT version으로 변경한다.
+      - 모든 상태 전이 변경은 처리자, 처리일시, 사유와 함께 감사 이력으로 기록한다.
+    post:
+      operationId: createStatusCodeVersion
+      summary: 상태코드 관리
+      x-related-requirements:
+      - REQ-144
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-019
+      - REQ-020
+      - REQ-021
+      - REQ-022
+      - REQ-023
+      - REQ-024
+      x-related-fr:
+      - CMN-FR-040
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      - 상태코드와 상태전이는 CMN-201~206의 허용 상태와 전이 경로를 기준으로 관리한다.
+      - CONFIRMED 상태정의/전이규칙은 직접 수정하지 않고 새 DRAFT version으로 변경한다.
+      - 모든 상태 전이 변경은 처리자, 처리일시, 사유와 함께 감사 이력으로 기록한다.
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createStatusCodeVersion contract'
+      - 'auth: verify createStatusCodeVersion contract'
+      - 'validation: verify createStatusCodeVersion contract'
+      - 'business: verify createStatusCodeVersion contract'
+      - 'side-effect: verify createStatusCodeVersion contract'
+      x-state-transitions: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-040
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-301
+      - CMN-302
+      - CMN-303
+      - CMN-304
+      - CMN-201
+      - CMN-202
+      - CMN-203
+      - CMN-204
+      - CMN-205
+      - CMN-206
+  /api/operations/state-transitions:
+    get:
+      operationId: listStateTransitions
+      summary: 상태 전이 관리
+      x-related-requirements:
+      - REQ-145
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-019
+      - REQ-020
+      - REQ-021
+      - REQ-022
+      - REQ-023
+      - REQ-024
+      x-related-fr:
+      - CMN-FR-041
+      parameters:
+      - $ref: '#/components/parameters/PageParam'
+      - $ref: '#/components/parameters/SizeParam'
+      - $ref: '#/components/parameters/SortParam'
+      - $ref: '#/components/parameters/KeywordParam'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-041
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-201
+      - CMN-202
+      - CMN-203
+      - CMN-204
+      - CMN-205
+      - CMN-206
+      x-state-transitions: *id001
+      x-state-transition-contract:
+      - from: DRAFT
+        to: CONFIRMED
+        trigger: confirm
+      - from: CONFIRMED
+        to: DRAFT
+        trigger: create-next-version
+      - from: DRAFT
+        to: DISCARDED
+        trigger: discard
+      x-business-rules:
+      - 상태코드와 상태전이는 CMN-201~206의 허용 상태와 전이 경로를 기준으로 관리한다.
+      - CONFIRMED 상태정의/전이규칙은 직접 수정하지 않고 새 DRAFT version으로 변경한다.
+      - 모든 상태 전이 변경은 처리자, 처리일시, 사유와 함께 감사 이력으로 기록한다.
+    post:
+      operationId: createStateTransition
+      summary: 상태 전이 관리
+      x-related-requirements:
+      - REQ-145
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-015
+      - REQ-017
+      - REQ-073
+      - REQ-075
+      - REQ-076
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-050
+      - REQ-053
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-048
+      - REQ-049
+      - REQ-019
+      - REQ-020
+      - REQ-021
+      - REQ-022
+      - REQ-023
+      - REQ-024
+      x-related-fr:
+      - CMN-FR-041
+      x-business-rules:
+      - 권한, 데이터 범위, 기간 조건, 상태 조건을 서버에서 재검증한다.
+      - '`CONFIRMED` 또는 평가확정 성격의 기준정보는 직접 변경하지 않는다.'
+      - 상태코드와 상태전이는 CMN-201~206의 허용 상태와 전이 경로를 기준으로 관리한다.
+      - CONFIRMED 상태정의/전이규칙은 직접 수정하지 않고 새 DRAFT version으로 변경한다.
+      - 모든 상태 전이 변경은 처리자, 처리일시, 사유와 함께 감사 이력으로 기록한다.
+      x-side-effects:
+      - PostgreSQL 16에 MyBatis blocking transaction으로 저장한다.
+      - 감사로그와 요청 식별자를 기록한다.
+      x-required-tests:
+      - 'contract test: ApiResponse envelope와 4xx 오류 envelope를 검증한다.'
+      - 'integration test: 저장 후 재조회와 rollback 조건을 검증한다.'
+      - 'happy: verify createStateTransition contract'
+      - 'auth: verify createStateTransition contract'
+      - 'validation: verify createStateTransition contract'
+      - 'business: verify createStateTransition contract'
+      - 'side-effect: verify createStateTransition contract'
+      x-state-transitions: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Validation or business rule failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-source-ids:
+      - CMN-FR-041
+      - CMN-101
+      - CMN-102
+      - CMN-103
+      - CMN-105
+      - CMN-107
+      - CMN-1101
+      - CMN-1103
+      - CMN-1104
+      - CMN-701
+      - CMN-702
+      - CMN-703
+      - CMN-706
+      - CMN-709
+      - CMN-401
+      - CMN-402
+      - CMN-403
+      - CMN-404
+      - CMN-704
+      - CMN-705
+      - CMN-201
+      - CMN-202
+      - CMN-203
+      - CMN-204
+      - CMN-205
+      - CMN-206
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: CMSSESSION
+  schemas:
+    ApiError:
+      type: object
+      required:
+      - code
+      - message
+      - requestId
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        requestId:
+          type: string
+        fieldErrors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              reason:
+                type: string
+    ApiResponse:
+      type: object
+      required:
+      - success
+      - data
+      - error
+      - requestId
+      properties:
+        success:
+          type: boolean
+        data:
+          nullable: true
+        error:
+          oneOf:
+          - $ref: '#/components/schemas/ApiError'
+          - type: 'null'
+        requestId:
+          type: string
+    PageMeta:
+      type: object
+      properties:
+        page:
+          type: integer
+          minimum: 0
+        size:
+          type: integer
+          enum:
+          - 20
+          - 50
+          - 100
+        totalElements:
+          type: integer
+        totalPages:
+          type: integer
+    PagedResult:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+        page:
+          $ref: '#/components/schemas/PageMeta'
+    MutationResult:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+        changedAt:
+          type: string
+          format: date-time
+  parameters:
+    PageParam:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    SizeParam:
+      name: size
+      in: query
+      schema:
+        type: integer
+        enum:
+        - 20
+        - 50
+        - 100
+        default: 20
+    SortParam:
+      name: sort
+      in: query
+      schema:
+        type: string
+    KeywordParam:
+      name: keyword
+      in: query
+      schema:
+        type: string
+x-requirement-registry-coverage:
+  source_of_truth: requirement-registry.json
+  api_endpoint_requirements:
+  - REQ-115
+  - REQ-116
+  - REQ-117
+  - REQ-118
+  - REQ-119
+  - REQ-120
+  - REQ-121
+  - REQ-122
+  - REQ-123
+  - REQ-124
+  - REQ-125
+  - REQ-126
+  - REQ-127
+  - REQ-128
+  - REQ-129
+  - REQ-130
+  - REQ-131
+  - REQ-132
+  - REQ-133
+  - REQ-134
+  - REQ-135
+  - REQ-136
+  - REQ-137
+  - REQ-138
+  - REQ-139
+  - REQ-140
+  - REQ-141
+  - REQ-142
+  - REQ-143
+  - REQ-144
+  - REQ-145
+  api_endpoint_source_ids:
+  - CMN-FR-001
+  - CMN-FR-002
+  - CMN-FR-003
+  - CMN-FR-005
+  - CMN-FR-006
+  - CMN-FR-007
+  - CMN-FR-008
+  - CMN-FR-009
+  - CMN-FR-010
+  - CMN-FR-013
+  - CMN-FR-014
+  - CMN-FR-016
+  - CMN-FR-017
+  - CMN-FR-019
+  - CMN-FR-020
+  - CMN-FR-026
+  - CMN-FR-027
+  - CMN-FR-028
+  - CMN-FR-029
+  - CMN-FR-030
+  - CMN-FR-031
+  - CMN-FR-032
+  - CMN-FR-033
+  - CMN-FR-034
+  - CMN-FR-035
+  - CMN-FR-036
+  - CMN-FR-037
+  - CMN-FR-038
+  - CMN-FR-039
+  - CMN-FR-040
+  - CMN-FR-041
+  cross_cutting_api_requirements:
+  - REQ-011
+  - REQ-012
+  - REQ-013
+  - REQ-015
+  - REQ-017
+  - REQ-073
+  - REQ-075
+  - REQ-076
+  - REQ-029
+  - REQ-030
+  - REQ-031
+  - REQ-032
+  - REQ-048
+  - REQ-049
+  - REQ-025
+  - REQ-026
+  - REQ-027
+  - REQ-028
+  - REQ-035
+  - REQ-036
+  - REQ-037
+  - REQ-038
+  - REQ-039
+  - REQ-040
+  - REQ-019
+  - REQ-020
+  - REQ-021
+  - REQ-022
+  - REQ-023
+  - REQ-024
+  - REQ-045
+  - REQ-046
+  - REQ-047
+  - REQ-050
+  - REQ-053
