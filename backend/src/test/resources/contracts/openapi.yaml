@@ -1,0 +1,1666 @@
+openapi: 3.0.3
+info:
+  title: 한국교원대학교 교수업적평가시스템 공통기능 API
+  version: 0.1.0
+  description: Requirement Registry canonical_id/source_id traceability를 포함하는 OpenAPI contract.
+servers:
+- url: http://localhost:8080
+paths:
+  /api/admin/users:
+    get:
+      tags:
+      - User
+      operationId: listUsers
+      summary: 사용자 관리
+      description: 교번·성명·소속·직급·재직상태·역할·사용여부 조건으로 사용자를 조회하고 KORUS 원천정보는 직접 수정하지 않으며 시스템 사용여부와 업무 역할만 내부 관리한다.
+      x-related-requirements:
+      - REQ-001
+      x-source-ids:
+      - CMN-FR-001
+      x-source-locator: SPEC-REQUEST.md:45
+      x-data-entity: user_account
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/organizations:
+    get:
+      tags:
+      - Organization
+      operationId: listOrganizations
+      summary: 조직 관리
+      description: 대학·대학원·단과대학·학과·부서의 상하위 조직을 조직코드 기준으로 관리하고 적용기간과 상위조직 변경 이력을 보존한다.
+      x-related-requirements:
+      - REQ-002
+      x-source-ids:
+      - CMN-FR-002
+      x-source-locator: SPEC-REQUEST.md:46
+      x-data-entity: organization
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/positions:
+    get:
+      tags:
+      - Position
+      operationId: listPositions
+      summary: 보직 관리
+      description: 학과장 등 보직정보를 보직코드·대상 사용자·소속조직·유효기간으로 관리한다.
+      x-related-requirements:
+      - REQ-003
+      x-source-ids:
+      - CMN-FR-003
+      x-source-locator: SPEC-REQUEST.md:47
+      x-data-entity: position_assignment
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/business-assignments:
+    get:
+      tags:
+      - BusinessAssignment
+      operationId: listBusinessAssignments
+      summary: 업무담당자 관리
+      description: 업무조직별 담당자와 담당 업무영역을 지정하고 지정 기간 동안 데이터 범위와 처리 권한을 부여한다.
+      x-related-requirements:
+      - REQ-004
+      x-source-ids:
+      - CMN-FR-004
+      x-source-locator: SPEC-REQUEST.md:48
+      x-data-entity: business_assignment
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/roles:
+    get:
+      tags:
+      - Role
+      operationId: listRoles
+      summary: 역할 관리
+      description: R01~R09 역할의 목적, 부여 기준, 데이터 범위 기본값을 관리하고 역할코드는 유지한다.
+      x-related-requirements:
+      - REQ-005
+      x-source-ids:
+      - CMN-FR-005
+      x-source-locator: SPEC-REQUEST.md:49
+      x-data-entity: role
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/user-roles:
+    get:
+      tags:
+      - UserRole
+      operationId: listUserRoles
+      summary: 사용자 역할 관리
+      description: 사용자에게 하나 이상의 역할을 부여·변경·회수하고 역할별 유효기간과 승인자를 기록하며 보직 기반 역할과 수동 역할을 구분한다.
+      x-related-requirements:
+      - REQ-006
+      x-source-ids:
+      - CMN-FR-006
+      x-source-locator: SPEC-REQUEST.md:50
+      x-data-entity: user_role_assignment
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/menu-permissions:
+    get:
+      tags:
+      - MenuPermission
+      operationId: listMenuPermissions
+      summary: 메뉴 권한 관리
+      description: 역할·조직·사용자 단위로 메뉴 접근 여부를 설정하고 화면 미노출과 서버 접근통제를 동일하게 적용한다.
+      x-related-requirements:
+      - REQ-007
+      x-source-ids:
+      - CMN-FR-007
+      x-source-locator: SPEC-REQUEST.md:51
+      x-data-entity: menu_permission
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/function-permissions:
+    get:
+      tags:
+      - FunctionPermission
+      operationId: listFunctionPermissions
+      summary: 기능 권한 관리
+      description: 화면별 조회·등록·수정·삭제·확인·인증·승인·승인취소·출력·엑셀·일괄처리 권한을 역할별로 설정한다.
+      x-related-requirements:
+      - REQ-008
+      x-source-ids:
+      - CMN-FR-008
+      x-source-locator: SPEC-REQUEST.md:52
+      x-data-entity: function_permission
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/data-scope-permissions:
+    get:
+      tags:
+      - DataScopePermission
+      operationId: listDataScopePermissions
+      summary: 데이터 범위 권한
+      description: 역할별 조회·처리 가능 범위를 본인, 소속학과, 단과대학, 담당업무, 전체로 정의하고 서버 조회조건에 적용한다.
+      x-related-requirements:
+      - REQ-009
+      x-source-ids:
+      - CMN-FR-009
+      x-source-locator: SPEC-REQUEST.md:53
+      x-data-entity: data_scope_permission
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/period-permissions:
+    get:
+      tags:
+      - PeriodPermission
+      operationId: listPeriodPermissions
+      summary: 기간별 권한 관리
+      description: 평가 입력·수정·이의신청·학과장 확인·결과조회 기간을 기능 권한 조건과 연결하여 시작·종료 일시에 따라 자동 활성화·비활성화한다.
+      x-related-requirements:
+      - REQ-010
+      x-source-ids:
+      - CMN-FR-010
+      x-source-locator: SPEC-REQUEST.md:54
+      x-data-entity: period_permission
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/temporary-permissions:
+    get:
+      tags:
+      - TemporaryPermission
+      operationId: listTemporaryPermissions
+      summary: 임시 권한 관리
+      description: 특정 교원과 업무자료에 대한 수정·신규·삭제 권한을 제한된 기간 동안 부여하고 자동 회수한다.
+      x-related-requirements:
+      - REQ-011
+      x-source-ids:
+      - CMN-FR-011
+      x-source-locator: SPEC-REQUEST.md:55
+      x-data-entity: temporary_permission
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/authorization-change-logs:
+    get:
+      tags:
+      - AuthorizationChangeLog
+      operationId: listAuthorizationChangeLogs
+      summary: 권한 변경 이력
+      description: 역할·메뉴·기능·데이터범위·임시권한 변경 전후 값을 사용자·처리자·사유와 함께 조회한다.
+      x-related-requirements:
+      - REQ-012
+      x-source-ids:
+      - CMN-FR-012
+      x-source-locator: SPEC-REQUEST.md:56
+      x-data-entity: authorization_change_log
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/menu-tree:
+    get:
+      tags:
+      - Menu
+      operationId: listMenuTree
+      summary: 메뉴 구조 관리
+      description: 대메뉴·중메뉴·소메뉴의 부모-자식 관계와 표시 순서를 관리하고 동일 계층 내 순서를 재정렬한다.
+      x-related-requirements:
+      - REQ-013
+      x-source-ids:
+      - CMN-FR-013
+      x-source-locator: SPEC-REQUEST.md:57
+      x-data-entity: menu
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/menus:
+    get:
+      tags:
+      - Menu
+      operationId: listMenus
+      summary: 메뉴 정보 관리
+      description: 메뉴와 실행 화면을 연결하기 위해 메뉴명·화면ID·URL·아이콘·업무구분·설명을 관리한다.
+      x-related-requirements:
+      - REQ-014
+      x-source-ids:
+      - CMN-FR-014
+      x-source-locator: SPEC-REQUEST.md:58
+      x-data-entity: menu
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/menu-usage:
+    get:
+      tags:
+      - MenuUsage
+      operationId: listMenuUsage
+      summary: 메뉴 사용 관리
+      description: 메뉴별 사용여부와 노출기간을 설정하고 중지된 메뉴는 사용자 메뉴와 직접 URL 접근에서 차단한다.
+      x-related-requirements:
+      - REQ-015
+      x-source-ids:
+      - CMN-FR-015
+      x-source-locator: SPEC-REQUEST.md:59
+      x-data-entity: menu_usage
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/code-groups:
+    get:
+      tags:
+      - CodeGroup
+      operationId: listCodeGroups
+      summary: 코드그룹 관리
+      description: 평가영역·처리상태·인증구분 등 코드 묶음의 그룹ID, 명칭, 설명, 관리부서를 등록·수정한다.
+      x-related-requirements:
+      - REQ-016
+      x-source-ids:
+      - CMN-FR-016
+      x-source-locator: SPEC-REQUEST.md:60
+      x-data-entity: code_group
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/codes:
+    get:
+      tags:
+      - CodeDetail
+      operationId: listCodes
+      summary: 상세코드 관리
+      description: 코드그룹별 코드값·코드명·상위코드·정렬순서·추가속성을 관리하여 화면 선택값과 연계 코드 매핑에 사용한다.
+      x-related-requirements:
+      - REQ-017
+      x-source-ids:
+      - CMN-FR-017
+      x-source-locator: SPEC-REQUEST.md:61
+      x-data-entity: code_detail
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/code-usage:
+    get:
+      tags:
+      - CodeUsage
+      operationId: listCodeUsage
+      summary: 코드 사용 관리
+      description: 코드의 적용 시작·종료일과 사용여부를 관리하여 신규 입력에서는 종료코드를 제외하고 과거 자료 조회에는 코드명을 유지한다.
+      x-related-requirements:
+      - REQ-018
+      x-source-ids:
+      - CMN-FR-018
+      x-source-locator: SPEC-REQUEST.md:62
+      x-data-entity: code_detail
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/system-settings:
+    get:
+      tags:
+      - SystemSetting
+      operationId: listSystemSettings
+      summary: 공통 환경설정
+      description: 세션 유휴시간, 페이지당 조회건수, 기본 검색기간, 대량조회 기준건수, 장시간작업 안내 기준을 설정값으로 관리한다.
+      x-related-requirements:
+      - REQ-019
+      x-source-ids:
+      - CMN-FR-019
+      x-source-locator: SPEC-REQUEST.md:63
+      x-data-entity: system_setting
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/base-years:
+    get:
+      tags:
+      - BaseYear
+      operationId: listBaseYears
+      summary: 기준연도 관리
+      description: 현재 평가연도와 사용자 화면의 기본 조회연도를 설정하고 연도별 기준정보 복사·초기화 여부를 관리한다.
+      x-related-requirements:
+      - REQ-020
+      x-source-ids:
+      - CMN-FR-020
+      x-source-locator: SPEC-REQUEST.md:64
+      x-data-entity: base_year
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/file-policies:
+    get:
+      tags:
+      - FilePolicy
+      operationId: listFilePolicies
+      summary: 파일정책 관리
+      description: 업무별 허용 확장자, 단일 파일 최대용량, 첨부개수, 전체용량, 파일명 길이와 악성파일 검사 적용여부를 설정한다.
+      x-related-requirements:
+      - REQ-021
+      x-source-ids:
+      - CMN-FR-021
+      x-source-locator: SPEC-REQUEST.md:65
+      x-data-entity: file_policy
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/messages:
+    get:
+      tags:
+      - Message
+      operationId: listMessages
+      summary: 메시지 관리
+      description: 저장·삭제·승인·반려·오류·세션만료 등에 사용하는 메시지코드와 사용자 문구를 관리한다.
+      x-related-requirements:
+      - REQ-022
+      x-source-ids:
+      - CMN-FR-022
+      x-source-locator: SPEC-REQUEST.md:66
+      x-data-entity: message_template
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/notices:
+    get:
+      tags:
+      - Notice
+      operationId: listNotices
+      summary: 공지사항 관리
+      description: 평가일정·점검·업무안내 공지를 제목, 게시기간, 대상 역할·조직, 중요여부, 첨부파일과 함께 등록한다.
+      x-related-requirements:
+      - REQ-023
+      x-source-ids:
+      - CMN-FR-023
+      x-source-locator: SPEC-REQUEST.md:67
+      x-data-entity: notice
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/help-topics:
+    get:
+      tags:
+      - HelpTopic
+      operationId: listHelpTopics
+      summary: 도움말 관리
+      description: 화면ID별 업무 설명, 입력 기준, 자주 묻는 질문과 연락처를 관리하여 화면 내 도움말로 제공한다.
+      x-related-requirements:
+      - REQ-024
+      x-source-ids:
+      - CMN-FR-024
+      x-source-locator: SPEC-REQUEST.md:68
+      x-data-entity: help_topic
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/manuals:
+    get:
+      tags:
+      - Manual
+      operationId: listManuals
+      summary: 매뉴얼 관리
+      description: 사용자·관리자 매뉴얼의 버전, 대상 사용자, 시행일, 파일을 관리하고 최신 버전을 기본 제공한다.
+      x-related-requirements:
+      - REQ-025
+      x-source-ids:
+      - CMN-FR-025
+      x-source-locator: SPEC-REQUEST.md:69
+      x-data-entity: manual_version
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/me/permissions:
+    get:
+      tags:
+      - Permissions
+      operationId: getMyPermissions
+      summary: 권한 공통 검증
+      description: 역할별 기능 권한, 데이터 범위, 기간 조건, 대상 데이터 상태를 화면과 서버 양쪽에서 검증하고 권한 없는 직접 API 요청을 차단한다.
+      x-related-requirements:
+      - REQ-026
+      x-source-ids: []
+      x-source-locator: SPEC-REQUEST.md:31-33
+      x-data-entity: permission_decision
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/audit-logs:
+    get:
+      tags:
+      - AuditLogs
+      operationId: listAuditLogs
+      summary: 감사 및 변경 이력
+      description: 개인정보·평가결과·중요정보 조회, 권한 변경, 등록·수정·삭제는 변경 전후·처리자·일시·사유를 감사 로그 또는 이력으로 보존한다.
+      x-related-requirements:
+      - REQ-027
+      x-source-ids: []
+      x-source-locator: SPEC-REQUEST.md:34,36
+      x-data-entity: audit_log
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/code-usage/{codeId}:
+    patch:
+      tags:
+      - CodeUsage
+      operationId: updateCodeUsage
+      summary: 공통코드 불변 규칙
+      description: 공통코드는 사용여부와 유효기간을 관리하며 사용 중인 코드는 삭제 대신 사용중지한다.
+      x-related-requirements:
+      - REQ-028
+      x-source-ids: []
+      x-source-locator: SPEC-REQUEST.md:35
+      x-data-entity: code_detail
+      parameters:
+      - name: codeId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+      x-required-tests:
+      - 'happy: verify updateCodeUsage contract'
+      - 'auth: verify updateCodeUsage contract'
+      - 'validation: verify updateCodeUsage contract'
+      - 'business: verify updateCodeUsage contract'
+      - 'side-effect: verify updateCodeUsage contract'
+  /api/ui/state-catalog:
+    get:
+      tags:
+      - UiStateCatalog
+      operationId: getUiStateCatalog
+      summary: 공통 화면 UX
+      description: 화면은 검색조건, 목록, 상세, 탭 구조를 기본으로 하고 필수값, 확인 메시지, 오류 안내, 진행상황 표시, 반응형 표시를 제공한다.
+      x-related-requirements:
+      - REQ-029
+      x-source-ids: []
+      x-source-locator: SPEC-REQUEST.md:37
+      x-data-entity: ui_state_rule
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/excel/uploads:
+    post:
+      tags:
+      - ExcelUploads
+      operationId: createExcelUpload
+      summary: Excel 업로드 처리
+      description: Excel 업로드는 템플릿 다운로드, 파일 업로드, 검증, 결과 확인, 반영 절차를 따르며 오류 행이 있으면 전체 반영하지 않는다.
+      x-related-requirements:
+      - REQ-030
+      x-source-ids: []
+      x-source-locator: SPEC-REQUEST.md:38
+      x-data-entity: excel_upload_job
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+      x-required-tests:
+      - 'happy: verify createExcelUpload contract'
+      - 'auth: verify createExcelUpload contract'
+      - 'validation: verify createExcelUpload contract'
+      - 'business: verify createExcelUpload contract'
+      - 'side-effect: verify createExcelUpload contract'
+  /api/files:
+    post:
+      tags:
+      - Files
+      operationId: createFile
+      summary: 첨부파일 보안
+      description: 첨부파일은 권한 재검증, 원본명 보존, 저장경로 비노출, 용량/개수/확장자 제한, 논리삭제, 악성코드 검사 경계를 갖는다.
+      x-related-requirements:
+      - REQ-031
+      x-source-ids: []
+      x-source-locator: SPEC-REQUEST.md:39
+      x-data-entity: file_attachment
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+      x-required-tests:
+      - 'happy: verify createFile contract'
+      - 'auth: verify createFile contract'
+      - 'validation: verify createFile contract'
+      - 'business: verify createFile contract'
+      - 'side-effect: verify createFile contract'
+  /api/admin/request-traces:
+    get:
+      tags:
+      - RequestTrace
+      operationId: getRequestTrace
+      summary: 서버 검증 및 요청 추적
+      description: 모든 입력값은 서버에서 검증하고 요청 식별자로 연계·배치 포함 전 구간을 추적한다.
+      x-related-requirements:
+      - REQ-032
+      x-source-ids: []
+      x-source-locator: SPEC-REQUEST.md:40
+      x-data-entity: request_trace
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/quality-gates:
+    get:
+      tags:
+      - QualityGate
+      operationId: getQualityGateStatus
+      summary: 품질 속성 준수
+      description: 접근성, 데이터 표준, 시큐어 코딩, 암호화 대상 정책, 성능 기준, 요구사항별 테스트 판정 가능성을 준수한다.
+      x-related-requirements:
+      - REQ-033
+      x-source-ids: []
+      x-source-locator: SPEC-REQUEST.md:41
+      x-data-entity: quality_gate_result
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/admin/batch-jobs:
+    get:
+      tags:
+      - BatchJobs
+      operationId: listBatchJobs
+      summary: 배치 운영 경계
+      description: 배치 기능은 정의·실행·이력·재처리 기반만 제공하며 평가자료 생성·점수산출·외부연계 Job의 실제 업무 처리 로직은 생성하지 않는다.
+      x-related-requirements:
+      - REQ-034
+      x-source-ids: []
+      x-source-locator: SPEC-REQUEST.md:20
+      x-data-entity: batch_job
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/korus-snapshots/users:
+    get:
+      tags:
+      - KorusSnapshots
+      operationId: listKorusUsers
+      summary: KORUS 조회 전용 경계
+      description: KORUS 원천 인사·조직·보직은 조회 전용 Mock snapshot으로 제공하고 내부계정·사용여부·역할·평가조직 매핑만 내부 관리한다.
+      x-related-requirements:
+      - REQ-035
+      x-source-ids: []
+      x-source-locator: SPEC-REQUEST.md:18
+      x-data-entity: korus_user_snapshot
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/health:
+    get:
+      tags:
+      - Health
+      operationId: getHealth
+      summary: 기술스택 및 필수 산출물 계약
+      description: React + TypeScript + Vite, Java 17 + Spring Boot, PostgreSQL, docker 런타임, required_outputs를 변경 없이 생성한다.
+      x-related-requirements:
+      - REQ-036
+      x-source-ids: []
+      x-source-locator: SPEC-REQUEST.md:87-126
+      x-data-entity: health_status
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+  /api/ui/reference-contract:
+    get:
+      tags:
+      - UiReference
+      operationId: getUiReferenceContract
+      summary: 레퍼런스 디자인 적용 계약
+      description: meta.discourse.org는 복제 대상이 아니라 sidebar, header, dashboard card, table/form density, spacing, color token,
+        responsive behavior의 UI/UX 구현 계약으로 사용한다.
+      x-related-requirements:
+      - REQ-037
+      x-source-ids: []
+      x-source-locator: SPEC-REQUEST.md:128-132
+      x-data-entity: ui_reference_contract
+      parameters:
+      - name: X-Request-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공 응답이며 canonical_id/source_id trace를 포함한다.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음. REQ-026/REQ-027에 따라 permission-denied와 audit trace를 반환한다.
+components:
+  schemas:
+    ApiResponse:
+      type: object
+      required:
+      - canonical_id
+      - success
+      - data
+      properties:
+        canonical_id:
+          type: string
+        source_id:
+          nullable: true
+          type: string
+        success:
+          type: boolean
+        data:
+          type: object
+        error:
+          type: object
+          nullable: true
+    GenericList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+        page:
+          type: integer
+        total:
+          type: integer
+    ApiError:
+      type: object
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        details:
+          type: object
+          additionalProperties: true
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
