@@ -1,0 +1,56 @@
+services:
+  database:
+    image: postgres:16.6-alpine
+    pull_policy: if_not_present
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cms}
+      POSTGRES_USER: ${POSTGRES_USER:-cms_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cms_password}
+    volumes:
+      - cms_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    image: cms-common-foundation-backend:0.1.0
+    pull_policy: build
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: jdbc:postgresql://database:5432/${POSTGRES_DB:-cms}
+      DATABASE_USER: ${POSTGRES_USER:-cms_app}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-cms_password}
+    ports:
+      - "${BACKEND_HOST_PORT:-19080}:8080"
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  frontend:
+    image: cms-common-foundation-frontend:0.1.0
+    pull_policy: build
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    ports:
+      - "${FRONTEND_HOST_PORT:-19000}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+volumes:
+  cms_postgres_data:

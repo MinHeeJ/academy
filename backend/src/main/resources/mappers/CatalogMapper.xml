@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.ac.knue.cms.catalog.CatalogMapper">
+  <select id="selectRecords" resultType="kr.ac.knue.cms.catalog.CatalogRecord">
+    SELECT payload::text AS payload
+    FROM api_records
+    WHERE operation_id = #{operationId}
+    <if test="keyword != null and keyword != ''">
+      AND searchable_text ILIKE CONCAT('%', #{keyword}, '%')
+    </if>
+    <if test="filter != null and filter != ''">
+      AND searchable_text ILIKE CONCAT('%', #{filter}, '%')
+    </if>
+    ORDER BY display_order ASC, created_at DESC
+    LIMIT #{size} OFFSET #{offset}
+  </select>
+
+  <select id="selectRecordByKey" resultType="kr.ac.knue.cms.catalog.CatalogRecord">
+    SELECT payload::text AS payload
+    FROM api_records
+    WHERE operation_id = #{operationId}
+      AND record_key = #{recordKey}
+      AND deleted_at IS NULL
+    LIMIT 1
+  </select>
+
+  <update id="updateCodeUsage">
+    UPDATE codes
+    SET active = #{active}, usage_status = CASE WHEN #{active} THEN 'ACTIVE' ELSE 'DISABLED' END, updated_at = NOW(), change_reason = #{reason}
+    WHERE code_id = CAST(#{codeId} AS uuid)
+  </update>
+
+  <update id="logicalDeleteFile">
+    UPDATE files
+    SET deleted_at = NOW(), delete_reason = #{reason}, deleted = true
+    WHERE file_id = CAST(#{fileId} AS uuid)
+  </update>
+
+  <insert id="insertMutationRecord">
+    INSERT INTO api_records(operation_id, record_key, payload, searchable_text, display_order)
+    VALUES (#{operationId}, #{recordKey}, CAST(#{payload} AS jsonb), #{searchableText}, 1)
+  </insert>
+</mapper>

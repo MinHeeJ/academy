@@ -1,0 +1,3439 @@
+openapi: 3.0.3
+info:
+  title: CMS-1317 Common Foundation API
+  version: 0.1.0
+servers:
+- url: /
+security:
+- cookieAuth: []
+paths:
+  /api/admin/users:
+    get:
+      operationId: listUsers
+      summary: 사용자 관리
+      x-related-requirements:
+      - REQ-001
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-001
+  /api/admin/organizations:
+    get:
+      operationId: listOrganizations
+      summary: 조직 관리
+      x-related-requirements:
+      - REQ-002
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-002
+  /api/admin/positions:
+    get:
+      operationId: listPositions
+      summary: 보직 관리
+      x-related-requirements:
+      - REQ-003
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-003
+  /api/admin/business-assignments:
+    get:
+      operationId: listBusinessAssignments
+      summary: 업무담당자 관리
+      x-related-requirements:
+      - REQ-004
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-004
+  /api/korus-snapshots/users:
+    get:
+      operationId: listKorusUsers
+      summary: KORUS 조회 전용
+      x-related-requirements:
+      - REQ-035
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+  /api/admin/roles:
+    get:
+      operationId: listRoles
+      summary: 역할 관리
+      x-related-requirements:
+      - REQ-005
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-005
+  /api/admin/user-roles:
+    get:
+      operationId: listUserRoles
+      summary: 사용자 역할 관리
+      x-related-requirements:
+      - REQ-006
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-006
+  /api/admin/menu-permissions:
+    get:
+      operationId: listMenuPermissions
+      summary: 메뉴 권한 관리
+      x-related-requirements:
+      - REQ-007
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-007
+  /api/admin/function-permissions:
+    get:
+      operationId: listFunctionPermissions
+      summary: 기능 권한 관리
+      x-related-requirements:
+      - REQ-008
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-008
+  /api/admin/data-scope-permissions:
+    get:
+      operationId: listDataScopePermissions
+      summary: 데이터 범위 권한
+      x-related-requirements:
+      - REQ-009
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-009
+  /api/admin/period-permissions:
+    get:
+      operationId: listPeriodPermissions
+      summary: 기간별 권한 관리
+      x-related-requirements:
+      - REQ-010
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-010
+  /api/admin/temporary-permissions:
+    get:
+      operationId: listTemporaryPermissions
+      summary: 임시 권한 관리
+      x-related-requirements:
+      - REQ-011
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-011
+  /api/admin/authorization-change-logs:
+    get:
+      operationId: listAuthorizationChangeLogs
+      summary: 권한 변경 이력
+      x-related-requirements:
+      - REQ-012
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-012
+  /api/me/permissions:
+    get:
+      operationId: getMyPermissions
+      summary: 권한 공통 검증
+      x-related-requirements:
+      - REQ-026
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+  /api/admin/menu-tree:
+    get:
+      operationId: listMenuTree
+      summary: 메뉴 구조 관리
+      x-related-requirements:
+      - REQ-013
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-013
+  /api/admin/menus:
+    get:
+      operationId: listMenus
+      summary: 메뉴 정보 관리
+      x-related-requirements:
+      - REQ-014
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-014
+  /api/admin/menu-usage:
+    get:
+      operationId: listMenuUsage
+      summary: 메뉴 사용 관리
+      x-related-requirements:
+      - REQ-015
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-015
+  /api/admin/code-groups:
+    get:
+      operationId: listCodeGroups
+      summary: 코드그룹 관리
+      x-related-requirements:
+      - REQ-016
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-016
+  /api/admin/codes:
+    get:
+      operationId: listCodes
+      summary: 상세코드 관리
+      x-related-requirements:
+      - REQ-017
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-017
+  /api/admin/code-usage:
+    get:
+      operationId: listCodeUsage
+      summary: 코드 사용 관리
+      x-related-requirements:
+      - REQ-018
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-018
+  /api/admin/code-usage/{codeId}:
+    patch:
+      operationId: updateCodeUsage
+      summary: 공통코드 불변 규칙
+      x-related-requirements:
+      - REQ-028
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-side-effects:
+      - 상태 변경, 논리삭제, 실행 생성 또는 감사/이력 추가가 발생한다.
+      x-required-tests:
+      - 성공 envelope
+      - 400 validation envelope
+      - 403 permission envelope
+      - 재조회 상태 보존
+      - 'happy: verify updateCodeUsage contract'
+      - 'auth: verify updateCodeUsage contract'
+      - 'business: verify updateCodeUsage contract'
+      - 'side-effect: verify updateCodeUsage contract'
+      x-state-transitions:
+      - REQUESTED/RUNNING/SUCCESS/FAILED 또는 ACTIVE/DISABLED/DELETED 계열 상태 전이
+  /api/admin/system-settings:
+    get:
+      operationId: listSystemSettings
+      summary: 공통 환경설정
+      x-related-requirements:
+      - REQ-019
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-019
+  /api/admin/base-years:
+    get:
+      operationId: listBaseYears
+      summary: 기준연도 관리
+      x-related-requirements:
+      - REQ-020
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-020
+  /api/admin/file-policies:
+    get:
+      operationId: listFilePolicies
+      summary: 파일정책 관리
+      x-related-requirements:
+      - REQ-021
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-021
+  /api/admin/messages:
+    get:
+      operationId: listMessages
+      summary: 메시지 관리
+      x-related-requirements:
+      - REQ-022
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-022
+  /api/admin/notices:
+    get:
+      operationId: listNotices
+      summary: 공지사항 관리
+      x-related-requirements:
+      - REQ-023
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-023
+  /api/admin/help-topics:
+    get:
+      operationId: listHelpTopics
+      summary: 도움말 관리
+      x-related-requirements:
+      - REQ-024
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-024
+  /api/admin/manuals:
+    get:
+      operationId: listManuals
+      summary: 매뉴얼 관리
+      x-related-requirements:
+      - REQ-025
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-025
+  /api/admin/audit-logs:
+    get:
+      operationId: listAuditLogs
+      summary: 감사 및 변경 이력
+      x-related-requirements:
+      - REQ-027
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+  /api/admin/request-traces:
+    get:
+      operationId: getRequestTrace
+      summary: 요청 추적
+      x-related-requirements:
+      - REQ-032
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+  /api/admin/quality-gates:
+    get:
+      operationId: getQualityGateStatus
+      summary: 품질 상태
+      x-related-requirements:
+      - REQ-033
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+  /api/admin/batch-jobs:
+    get:
+      operationId: listBatchJobs
+      summary: 배치 운영 (관리자)
+      x-related-requirements:
+      - REQ-034
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+  /api/ui/state-catalog:
+    get:
+      operationId: getUiStateCatalog
+      summary: 공통 화면 UX (상태 카탈로그)
+      x-related-requirements:
+      - REQ-029
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+  /api/health:
+    get:
+      operationId: getHealth
+      summary: Health
+      x-related-requirements:
+      - REQ-036
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/ui/reference-contract:
+    get:
+      operationId: getUiReferenceContract
+      summary: 레퍼런스 디자인 적용 계약
+      x-related-requirements:
+      - REQ-037
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+  /api/files/attachments:
+    get:
+      operationId: listAttachments
+      summary: 첨부파일 조회
+      x-related-requirements:
+      - REQ-001
+      - REQ-038
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-001
+      - CMN-FR-052
+  /api/files/attachments/{fileId}:
+    delete:
+      operationId: deleteAttachment
+      summary: 첨부파일 삭제
+      x-related-requirements:
+      - REQ-002
+      - REQ-039
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-side-effects:
+      - 상태 변경, 논리삭제, 실행 생성 또는 감사/이력 추가가 발생한다.
+      x-required-tests:
+      - 성공 envelope
+      - 400 validation envelope
+      - 403 permission envelope
+      - 재조회 상태 보존
+      - 'happy: verify deleteAttachment contract'
+      - 'auth: verify deleteAttachment contract'
+      - 'business: verify deleteAttachment contract'
+      - 'side-effect: verify deleteAttachment contract'
+      x-state-transitions:
+      - REQUESTED/RUNNING/SUCCESS/FAILED 또는 ACTIVE/DISABLED/DELETED 계열 상태 전이
+      x-related-fr:
+      - CMN-FR-002
+      - CMN-FR-053
+  /api/files/usage-checks:
+    get:
+      operationId: listFileUsageChecks
+      summary: 파일 사용현황
+      x-related-requirements:
+      - REQ-003
+      - REQ-040
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-003
+      - CMN-FR-054
+  /api/excel/templates:
+    get:
+      operationId: listExcelTemplates
+      summary: 업로드 양식 관리
+      x-related-requirements:
+      - REQ-004
+      - REQ-041
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-004
+      - CMN-FR-055
+  /api/excel/uploads:
+    post:
+      operationId: createExcelUpload
+      summary: Excel 업로드
+      x-related-requirements:
+      - REQ-005
+      - REQ-042
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-side-effects:
+      - 상태 변경, 논리삭제, 실행 생성 또는 감사/이력 추가가 발생한다.
+      x-required-tests:
+      - 성공 envelope
+      - 400 validation envelope
+      - 403 permission envelope
+      - 재조회 상태 보존
+      - 'happy: verify createExcelUpload contract'
+      - 'auth: verify createExcelUpload contract'
+      - 'business: verify createExcelUpload contract'
+      - 'side-effect: verify createExcelUpload contract'
+      x-state-transitions:
+      - REQUESTED/RUNNING/SUCCESS/FAILED 또는 ACTIVE/DISABLED/DELETED 계열 상태 전이
+      x-related-fr:
+      - CMN-FR-005
+      - CMN-FR-056
+    get:
+      operationId: listExcelUploads
+      summary: 업로드 이력
+      x-related-requirements:
+      - REQ-006
+      - REQ-043
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-006
+      - CMN-FR-057
+  /api/excel/uploads/{uploadId}/errors:
+    get:
+      operationId: listExcelUploadErrors
+      summary: 업로드 오류 관리
+      x-related-requirements:
+      - REQ-007
+      - REQ-044
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      x-related-fr:
+      - CMN-FR-007
+      - CMN-FR-058
+  /api/excel/downloads:
+    post:
+      operationId: createExcelDownload
+      summary: Excel 다운로드
+      x-related-requirements:
+      - REQ-008
+      - REQ-045
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-side-effects:
+      - 상태 변경, 논리삭제, 실행 생성 또는 감사/이력 추가가 발생한다.
+      x-required-tests:
+      - 성공 envelope
+      - 400 validation envelope
+      - 403 permission envelope
+      - 재조회 상태 보존
+      - 'happy: verify createExcelDownload contract'
+      - 'auth: verify createExcelDownload contract'
+      - 'business: verify createExcelDownload contract'
+      - 'side-effect: verify createExcelDownload contract'
+      x-state-transitions:
+      - REQUESTED/RUNNING/SUCCESS/FAILED 또는 ACTIVE/DISABLED/DELETED 계열 상태 전이
+      x-related-fr:
+      - CMN-FR-008
+      - CMN-FR-059
+  /api/admin/excel/uploads:
+    post:
+      operationId: createExcelUpload
+      summary: Excel 업로드 처리 (관리자)
+      x-related-requirements:
+      - REQ-030
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-side-effects:
+      - 상태 변경, 논리삭제, 실행 생성 또는 감사/이력 추가가 발생한다.
+      x-required-tests:
+      - 성공 envelope
+      - 400 validation envelope
+      - 403 permission envelope
+      - 재조회 상태 보존
+      - 'happy: verify createExcelUpload contract'
+      - 'auth: verify createExcelUpload contract'
+      - 'business: verify createExcelUpload contract'
+      - 'side-effect: verify createExcelUpload contract'
+      x-state-transitions:
+      - REQUESTED/RUNNING/SUCCESS/FAILED 또는 ACTIVE/DISABLED/DELETED 계열 상태 전이
+  /api/files:
+    post:
+      operationId: createFile
+      summary: 첨부파일 보안 (관리자)
+      x-related-requirements:
+      - REQ-031
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-side-effects:
+      - 상태 변경, 논리삭제, 실행 생성 또는 감사/이력 추가가 발생한다.
+      x-required-tests:
+      - 성공 envelope
+      - 400 validation envelope
+      - 403 permission envelope
+      - 재조회 상태 보존
+      - 'happy: verify createFile contract'
+      - 'auth: verify createFile contract'
+      - 'business: verify createFile contract'
+      - 'side-effect: verify createFile contract'
+      x-state-transitions:
+      - REQUESTED/RUNNING/SUCCESS/FAILED 또는 ACTIVE/DISABLED/DELETED 계열 상태 전이
+  /api/privacy/field-policies:
+    get:
+      operationId: listPrivacyFieldPolicies
+      summary: 개인정보 항목 관리
+      x-related-requirements:
+      - REQ-009
+      - REQ-046
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-009
+      - CMN-FR-071
+  /api/privacy/permissions:
+    get:
+      operationId: listPrivacyPermissions
+      summary: 개인정보 조회권한
+      x-related-requirements:
+      - REQ-010
+      - REQ-047
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-010
+      - CMN-FR-072
+  /api/privacy/access-logs:
+    get:
+      operationId: listPrivacyAccessLogs
+      summary: 개인정보 처리이력
+      x-related-requirements:
+      - REQ-011
+      - REQ-048
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-011
+      - CMN-FR-073
+  /api/security/sessions:
+    get:
+      operationId: listActiveSessions
+      summary: 접속현황 조회
+      x-related-requirements:
+      - REQ-012
+      - REQ-049
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-012
+      - CMN-FR-074
+  /api/security/session-terminations:
+    get:
+      operationId: listSessionTerminations
+      summary: 로그아웃·만료 이력
+      x-related-requirements:
+      - REQ-013
+      - REQ-050
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-013
+      - CMN-FR-075
+  /api/audit/business-logs:
+    get:
+      operationId: listBusinessAuditLogs
+      summary: 업무처리 로그
+      x-related-requirements:
+      - REQ-014
+      - REQ-051
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-014
+      - CMN-FR-076
+  /api/audit/sensitive-access-logs:
+    get:
+      operationId: listSensitiveAccessLogs
+      summary: 중요정보 조회 로그
+      x-related-requirements:
+      - REQ-015
+      - REQ-052
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-015
+      - CMN-FR-077
+  /api/audit/authority-change-logs:
+    get:
+      operationId: listAuthorityChangeLogs
+      summary: 권한변경 로그
+      x-related-requirements:
+      - REQ-016
+      - REQ-053
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-016
+      - CMN-FR-078
+  /api/batches/definitions:
+    get:
+      operationId: listBatchDefinitions
+      summary: 배치 정의 관리
+      x-related-requirements:
+      - REQ-017
+      - REQ-054
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      x-related-fr:
+      - CMN-FR-017
+      - CMN-FR-079
+  /api/batches/executions:
+    post:
+      operationId: createBatchExecution
+      summary: 배치 실행 관리
+      x-related-requirements:
+      - REQ-018
+      - REQ-055
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-side-effects:
+      - 상태 변경, 논리삭제, 실행 생성 또는 감사/이력 추가가 발생한다.
+      x-required-tests:
+      - 성공 envelope
+      - 400 validation envelope
+      - 403 permission envelope
+      - 재조회 상태 보존
+      - 'happy: verify createBatchExecution contract'
+      - 'auth: verify createBatchExecution contract'
+      - 'business: verify createBatchExecution contract'
+      - 'side-effect: verify createBatchExecution contract'
+      x-state-transitions:
+      - REQUESTED/RUNNING/SUCCESS/FAILED 또는 ACTIVE/DISABLED/DELETED 계열 상태 전이
+      x-related-fr:
+      - CMN-FR-018
+      - CMN-FR-080
+  /api/batches/executions/{executionId}:
+    get:
+      operationId: getBatchExecutionResult
+      summary: 배치 결과 조회
+      x-related-requirements:
+      - REQ-019
+      - REQ-056
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/keyword'
+      x-related-fr:
+      - CMN-FR-019
+      - CMN-FR-081
+  /api/batches/retries:
+    post:
+      operationId: createBatchRetry
+      summary: 배치 오류 재처리
+      x-related-requirements:
+      - REQ-020
+      - REQ-057
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-side-effects:
+      - 상태 변경, 논리삭제, 실행 생성 또는 감사/이력 추가가 발생한다.
+      x-required-tests:
+      - 성공 envelope
+      - 400 validation envelope
+      - 403 permission envelope
+      - 재조회 상태 보존
+      - 'happy: verify createBatchRetry contract'
+      - 'auth: verify createBatchRetry contract'
+      - 'business: verify createBatchRetry contract'
+      - 'side-effect: verify createBatchRetry contract'
+      x-state-transitions:
+      - REQUESTED/RUNNING/SUCCESS/FAILED 또는 ACTIVE/DISABLED/DELETED 계열 상태 전이
+      x-related-fr:
+      - CMN-FR-020
+      - CMN-FR-082
+  /api/security/sessions/{sessionId}/terminate:
+    post:
+      operationId: terminateSession
+      summary: 세션 강제종료
+      x-related-requirements:
+      - REQ-049
+      x-business-rules:
+      - 권한, 데이터범위, 기간, 상태 조건을 서버에서 검증한다.
+      - 모든 JSON 응답은 ApiResponse envelope와 requestId를 포함한다.
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 대상 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-side-effects:
+      - 상태 변경, 논리삭제, 실행 생성 또는 감사/이력 추가가 발생한다.
+      x-required-tests:
+      - 성공 envelope
+      - 400 validation envelope
+      - 403 permission envelope
+      - 재조회 상태 보존
+      - 'happy: verify terminateSession contract'
+      - 'auth: verify terminateSession contract'
+      - 'business: verify terminateSession contract'
+      - 'side-effect: verify terminateSession contract'
+      x-state-transitions:
+      - REQUESTED/RUNNING/SUCCESS/FAILED 또는 ACTIVE/DISABLED/DELETED 계열 상태 전이
+      x-related-fr:
+      - CMN-FR-074
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSION
+  parameters:
+    page:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+    size:
+      name: size
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+    sort:
+      name: sort
+      in: query
+      schema:
+        type: string
+    keyword:
+      name: keyword
+      in: query
+      schema:
+        type: string
+  schemas:
+    ApiError:
+      type: object
+      required:
+      - code
+      - message
+      - requestId
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        requestId:
+          type: string
+        details:
+          type: array
+          items:
+            type: object
+    ApiResponse:
+      type: object
+      required:
+      - success
+      - data
+      - error
+      - requestId
+      properties:
+        success:
+          type: boolean
+        data: {}
+        error:
+          nullable: true
+          $ref: '#/components/schemas/ApiError'
+        requestId:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+    PageMeta:
+      type: object
+      properties:
+        page:
+          type: integer
+        size:
+          type: integer
+        totalElements:
+          type: integer
+        totalPages:
+          type: integer
+    PagedData:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+        page:
+          $ref: '#/components/schemas/PageMeta'
