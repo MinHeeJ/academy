@@ -1,10 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { apiGet, login } from "./api/client";
 import { App } from "./App";
 import { appRoutes } from "./routes";
 
 beforeEach(() => {
+  localStorage.clear();
   vi.stubGlobal(
     "fetch",
     vi.fn(async (path: string) => ({
@@ -21,6 +23,40 @@ beforeEach(() => {
       }),
     })) as unknown as typeof fetch,
   );
+});
+
+describe("api client auth handoff", () => {
+  it("stores login session id and sends it as bearer fallback for admin calls", async () => {
+    const fetchMock = vi.fn(async (path: string) => ({
+      ok: true,
+      json: async () =>
+        path === "/api/auth/login"
+          ? {
+              success: true,
+              data: { sessionId: "session-123", roleCode: "R09" },
+              requestId: "login-test",
+            }
+          : {
+              success: true,
+              data: { items: [], page: 0, size: 20, total: 0 },
+              requestId: "list-test",
+            },
+    })) as unknown as typeof fetch;
+    vi.stubGlobal("fetch", fetchMock);
+
+    await login("admin", "password");
+    await apiGet("/api/admin/users");
+
+    expect(fetchMock).toHaveBeenLastCalledWith(
+      "/api/admin/users",
+      expect.objectContaining({
+        headers: expect.objectContaining({
+          Authorization: "Bearer session-123",
+          "X-Role-Code": "R09",
+        }),
+      }),
+    );
+  });
 });
 
 describe("screen inventory routes", () => {

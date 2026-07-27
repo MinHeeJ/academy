@@ -38,6 +38,15 @@ class AdminFlowContractTest {
     }
 
     @Test
+    void searchUsersAcceptsBearerSessionForFrontendApiClientFallback() throws Exception {
+        when(commonService.list(eq("users"), isNull(), eq(0), eq(20))).thenReturn(new PageResponse(List.of(Map.of("userId", "admin", "enabled", true)), 0, 20, 1));
+        mvc.perform(get("/api/admin/users").header("Authorization", "Bearer test-session").header("X-Role-Code", "R09"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.items[0].userId").value("admin"))
+            .andExpect(jsonPath("$.data.total").value(1));
+    }
+
+    @Test
     void updateUserAccountRejectsEmptyCommandBeforeServiceWrite() throws Exception {
         mvc.perform(patch("/api/admin/users/admin").cookie(session).header("X-Role-Code", "R09")
             .contentType(MediaType.APPLICATION_JSON).content("{\"values\":{}}"))

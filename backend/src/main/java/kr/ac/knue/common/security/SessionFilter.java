@@ -2,7 +2,6 @@ package kr.ac.knue.common.security;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -20,8 +19,7 @@ public class SessionFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        boolean hasSession = request.getCookies() != null && Arrays.stream(request.getCookies())
-            .anyMatch(cookie -> "ACADEMY_SESSION".equals(cookie.getName()) && cookie.getValue() != null && !cookie.getValue().isBlank());
+        boolean hasSession = hasCookieSession(request) || hasBearerSession(request);
         boolean adminPath = request.getRequestURI().startsWith("/api/admin") || request.getRequestURI().startsWith("/api/security") || request.getRequestURI().startsWith("/api/operations");
         String role = request.getHeader("X-Role-Code");
         if (!hasSession) {
@@ -33,5 +31,18 @@ public class SessionFilter extends OncePerRequestFilter {
             return;
         }
         filterChain.doFilter(request, response);
+    }
+
+    private boolean hasCookieSession(HttpServletRequest request) {
+        return request.getCookies() != null && Arrays.stream(request.getCookies())
+            .anyMatch(cookie -> "ACADEMY_SESSION".equals(cookie.getName()) && cookie.getValue() != null && !cookie.getValue().isBlank());
+    }
+
+    private boolean hasBearerSession(HttpServletRequest request) {
+        String authorization = request.getHeader("Authorization");
+        if (authorization == null || !authorization.startsWith("Bearer ")) {
+            return false;
+        }
+        return !authorization.substring("Bearer ".length()).isBlank();
     }
 }
