@@ -1,0 +1,3516 @@
+openapi: 3.0.3
+info:
+  title: CMS-1318 Academy Common Foundation API
+  version: 0.1.0
+servers:
+- url: /
+security:
+- sessionCookie: []
+paths:
+  /api/health:
+    get:
+      operationId: getHealth
+      summary: Health check
+      x-related-requirements: &id001
+      - REQ-001
+      - REQ-002
+      - REQ-003
+      - REQ-004
+      - REQ-005
+      - REQ-006
+      - REQ-007
+      - REQ-008
+      - REQ-009
+      - REQ-010
+      - REQ-011
+      - REQ-012
+      - REQ-013
+      - REQ-014
+      - REQ-015
+      - REQ-016
+      - REQ-017
+      - REQ-018
+      - REQ-019
+      - REQ-020
+      - REQ-021
+      - REQ-022
+      - REQ-023
+      - REQ-024
+      - REQ-025
+      - REQ-026
+      - REQ-027
+      - REQ-028
+      - REQ-029
+      - REQ-030
+      - REQ-031
+      - REQ-032
+      - REQ-033
+      - REQ-034
+      - REQ-035
+      - REQ-036
+      - REQ-037
+      - REQ-038
+      - REQ-039
+      - REQ-040
+      - REQ-041
+      - REQ-042
+      - REQ-043
+      - REQ-044
+      - REQ-045
+      - REQ-046
+      - REQ-047
+      - REQ-048
+      - REQ-049
+      - REQ-050
+      - REQ-051
+      - REQ-052
+      - REQ-053
+      - REQ-054
+      - REQ-055
+      - REQ-056
+      - REQ-057
+      - REQ-058
+      - REQ-059
+      - REQ-060
+      - REQ-061
+      - REQ-062
+      - REQ-063
+      - REQ-064
+      - REQ-065
+      - REQ-066
+      - REQ-067
+      - REQ-068
+      - REQ-069
+      - REQ-070
+      - REQ-071
+      - REQ-072
+      - REQ-073
+      - REQ-074
+      - REQ-075
+      - REQ-076
+      - REQ-077
+      - REQ-078
+      - REQ-079
+      - REQ-080
+      - REQ-081
+      - REQ-082
+      - REQ-083
+      - REQ-084
+      - REQ-085
+      - REQ-086
+      - REQ-087
+      - REQ-088
+      - REQ-089
+      - REQ-090
+      - REQ-091
+      - REQ-092
+      - REQ-093
+      - REQ-094
+      - REQ-095
+      - REQ-096
+      - REQ-097
+      - REQ-098
+      - REQ-099
+      - REQ-100
+      - REQ-101
+      - REQ-102
+      - REQ-103
+      responses:
+        '200':
+          description: 정상
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-001
+      - CMN-FR-002
+      - CMN-FR-003
+      - CMN-FR-004
+      - CMN-FR-005
+      - CMN-FR-006
+      - CMN-FR-007
+      - CMN-FR-008
+      - CMN-FR-009
+      - CMN-FR-010
+      - CMN-FR-011
+      - CMN-FR-012
+      - CMN-FR-013
+      - CMN-FR-014
+      - CMN-FR-015
+      - CMN-FR-016
+      - CMN-FR-017
+      - CMN-FR-018
+      - CMN-FR-019
+      - CMN-FR-020
+      - CMN-FR-021
+      - CMN-FR-022
+      - CMN-FR-023
+      - CMN-FR-024
+      - CMN-FR-025
+      - CMN-FR-052
+      - CMN-FR-053
+      - CMN-FR-054
+      - CMN-FR-055
+      - CMN-FR-056
+      - CMN-FR-057
+      - CMN-FR-058
+      - CMN-FR-059
+      - CMN-FR-071
+      - CMN-FR-072
+      - CMN-FR-073
+      - CMN-FR-074
+      - CMN-FR-075
+      - CMN-FR-076
+      - CMN-FR-077
+      - CMN-FR-078
+      - CMN-FR-079
+      - CMN-FR-080
+      - CMN-FR-081
+      - CMN-FR-082
+  /api/admin/users:
+    get:
+      operationId: getUsers
+      summary: 사용자 관리 조회
+      x-related-requirements:
+      - REQ-001
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-001
+    put:
+      operationId: putUsers
+      summary: 사용자 관리 변경
+      x-related-requirements:
+      - REQ-001
+      x-related-fr:
+      - CMN-FR-001
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putUsers contract'
+      - 'auth: verify putUsers contract'
+      - 'validation: verify putUsers contract'
+      - 'business: verify putUsers contract'
+      - 'side-effect: verify putUsers contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-001
+  /api/admin/organizations:
+    get:
+      operationId: getOrganizations
+      summary: 조직 관리 조회
+      x-related-requirements:
+      - REQ-002
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-002
+    put:
+      operationId: putOrganizations
+      summary: 조직 관리 변경
+      x-related-requirements:
+      - REQ-002
+      x-related-fr:
+      - CMN-FR-002
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putOrganizations contract'
+      - 'auth: verify putOrganizations contract'
+      - 'validation: verify putOrganizations contract'
+      - 'business: verify putOrganizations contract'
+      - 'side-effect: verify putOrganizations contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-002
+  /api/admin/appointments:
+    get:
+      operationId: getAppointments
+      summary: 보직 관리 조회
+      x-related-requirements:
+      - REQ-003
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-003
+    put:
+      operationId: putAppointments
+      summary: 보직 관리 변경
+      x-related-requirements:
+      - REQ-003
+      x-related-fr:
+      - CMN-FR-003
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putAppointments contract'
+      - 'auth: verify putAppointments contract'
+      - 'validation: verify putAppointments contract'
+      - 'business: verify putAppointments contract'
+      - 'side-effect: verify putAppointments contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-003
+  /api/admin/business-managers:
+    get:
+      operationId: getBusinessManagers
+      summary: 업무담당자 관리 조회
+      x-related-requirements:
+      - REQ-004
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-004
+    put:
+      operationId: putBusinessManagers
+      summary: 업무담당자 관리 변경
+      x-related-requirements:
+      - REQ-004
+      x-related-fr:
+      - CMN-FR-004
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putBusinessManagers contract'
+      - 'auth: verify putBusinessManagers contract'
+      - 'validation: verify putBusinessManagers contract'
+      - 'business: verify putBusinessManagers contract'
+      - 'side-effect: verify putBusinessManagers contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-004
+  /api/admin/roles:
+    get:
+      operationId: getRoles
+      summary: 역할 관리 조회
+      x-related-requirements:
+      - REQ-005
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-005
+    put:
+      operationId: putRoles
+      summary: 역할 관리 변경
+      x-related-requirements:
+      - REQ-005
+      x-related-fr:
+      - CMN-FR-005
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putRoles contract'
+      - 'auth: verify putRoles contract'
+      - 'validation: verify putRoles contract'
+      - 'business: verify putRoles contract'
+      - 'side-effect: verify putRoles contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-005
+  /api/admin/user-roles:
+    get:
+      operationId: getUserRoles
+      summary: 사용자 역할 관리 조회
+      x-related-requirements:
+      - REQ-006
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-006
+    put:
+      operationId: putUserRoles
+      summary: 사용자 역할 관리 변경
+      x-related-requirements:
+      - REQ-006
+      x-related-fr:
+      - CMN-FR-006
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putUserRoles contract'
+      - 'auth: verify putUserRoles contract'
+      - 'validation: verify putUserRoles contract'
+      - 'business: verify putUserRoles contract'
+      - 'side-effect: verify putUserRoles contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-006
+  /api/admin/menu-permissions:
+    get:
+      operationId: getMenuPermissions
+      summary: 메뉴 권한 관리 조회
+      x-related-requirements:
+      - REQ-007
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-007
+    put:
+      operationId: putMenuPermissions
+      summary: 메뉴 권한 관리 변경
+      x-related-requirements:
+      - REQ-007
+      x-related-fr:
+      - CMN-FR-007
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putMenuPermissions contract'
+      - 'auth: verify putMenuPermissions contract'
+      - 'validation: verify putMenuPermissions contract'
+      - 'business: verify putMenuPermissions contract'
+      - 'side-effect: verify putMenuPermissions contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-007
+  /api/admin/function-permissions:
+    get:
+      operationId: getFunctionPermissions
+      summary: 기능 권한 관리 조회
+      x-related-requirements:
+      - REQ-008
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-008
+    put:
+      operationId: putFunctionPermissions
+      summary: 기능 권한 관리 변경
+      x-related-requirements:
+      - REQ-008
+      x-related-fr:
+      - CMN-FR-008
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putFunctionPermissions contract'
+      - 'auth: verify putFunctionPermissions contract'
+      - 'validation: verify putFunctionPermissions contract'
+      - 'business: verify putFunctionPermissions contract'
+      - 'side-effect: verify putFunctionPermissions contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-008
+  /api/admin/data-scope-permissions:
+    get:
+      operationId: getDataScopePermissions
+      summary: 데이터 범위 권한 조회
+      x-related-requirements:
+      - REQ-009
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-009
+    put:
+      operationId: putDataScopePermissions
+      summary: 데이터 범위 권한 변경
+      x-related-requirements:
+      - REQ-009
+      x-related-fr:
+      - CMN-FR-009
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putDataScopePermissions contract'
+      - 'auth: verify putDataScopePermissions contract'
+      - 'validation: verify putDataScopePermissions contract'
+      - 'business: verify putDataScopePermissions contract'
+      - 'side-effect: verify putDataScopePermissions contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-009
+  /api/admin/period-permissions:
+    get:
+      operationId: getPeriodPermissions
+      summary: 기간별 권한 관리 조회
+      x-related-requirements:
+      - REQ-010
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-010
+    put:
+      operationId: putPeriodPermissions
+      summary: 기간별 권한 관리 변경
+      x-related-requirements:
+      - REQ-010
+      x-related-fr:
+      - CMN-FR-010
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putPeriodPermissions contract'
+      - 'auth: verify putPeriodPermissions contract'
+      - 'validation: verify putPeriodPermissions contract'
+      - 'business: verify putPeriodPermissions contract'
+      - 'side-effect: verify putPeriodPermissions contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-010
+  /api/admin/temporary-permissions:
+    get:
+      operationId: getTemporaryPermissions
+      summary: 임시 권한 관리 조회
+      x-related-requirements:
+      - REQ-011
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-011
+    put:
+      operationId: putTemporaryPermissions
+      summary: 임시 권한 관리 변경
+      x-related-requirements:
+      - REQ-011
+      x-related-fr:
+      - CMN-FR-011
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putTemporaryPermissions contract'
+      - 'auth: verify putTemporaryPermissions contract'
+      - 'validation: verify putTemporaryPermissions contract'
+      - 'business: verify putTemporaryPermissions contract'
+      - 'side-effect: verify putTemporaryPermissions contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-011
+  /api/admin/permission-history:
+    get:
+      operationId: getPermissionHistory
+      summary: 권한 변경 이력 조회
+      x-related-requirements:
+      - REQ-012
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-012
+  /api/admin/menu-structures:
+    get:
+      operationId: getMenuStructures
+      summary: 메뉴 구조 관리 조회
+      x-related-requirements:
+      - REQ-013
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-013
+    put:
+      operationId: putMenuStructures
+      summary: 메뉴 구조 관리 변경
+      x-related-requirements:
+      - REQ-013
+      x-related-fr:
+      - CMN-FR-013
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putMenuStructures contract'
+      - 'auth: verify putMenuStructures contract'
+      - 'validation: verify putMenuStructures contract'
+      - 'business: verify putMenuStructures contract'
+      - 'side-effect: verify putMenuStructures contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-013
+  /api/admin/menus:
+    get:
+      operationId: getMenus
+      summary: 메뉴 정보 관리 조회
+      x-related-requirements:
+      - REQ-014
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-014
+    put:
+      operationId: putMenus
+      summary: 메뉴 정보 관리 변경
+      x-related-requirements:
+      - REQ-014
+      x-related-fr:
+      - CMN-FR-014
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putMenus contract'
+      - 'auth: verify putMenus contract'
+      - 'validation: verify putMenus contract'
+      - 'business: verify putMenus contract'
+      - 'side-effect: verify putMenus contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-014
+  /api/admin/menu-usage:
+    get:
+      operationId: getMenuUsage
+      summary: 메뉴 사용 관리 조회
+      x-related-requirements:
+      - REQ-015
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-015
+    put:
+      operationId: putMenuUsage
+      summary: 메뉴 사용 관리 변경
+      x-related-requirements:
+      - REQ-015
+      x-related-fr:
+      - CMN-FR-015
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putMenuUsage contract'
+      - 'auth: verify putMenuUsage contract'
+      - 'validation: verify putMenuUsage contract'
+      - 'business: verify putMenuUsage contract'
+      - 'side-effect: verify putMenuUsage contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-015
+  /api/admin/code-groups:
+    get:
+      operationId: getCodeGroups
+      summary: 코드그룹 관리 조회
+      x-related-requirements:
+      - REQ-016
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-016
+    put:
+      operationId: putCodeGroups
+      summary: 코드그룹 관리 변경
+      x-related-requirements:
+      - REQ-016
+      x-related-fr:
+      - CMN-FR-016
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putCodeGroups contract'
+      - 'auth: verify putCodeGroups contract'
+      - 'validation: verify putCodeGroups contract'
+      - 'business: verify putCodeGroups contract'
+      - 'side-effect: verify putCodeGroups contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-016
+  /api/admin/codes:
+    get:
+      operationId: getCodes
+      summary: 상세코드 관리 조회
+      x-related-requirements:
+      - REQ-017
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-017
+    put:
+      operationId: putCodes
+      summary: 상세코드 관리 변경
+      x-related-requirements:
+      - REQ-017
+      x-related-fr:
+      - CMN-FR-017
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putCodes contract'
+      - 'auth: verify putCodes contract'
+      - 'validation: verify putCodes contract'
+      - 'business: verify putCodes contract'
+      - 'side-effect: verify putCodes contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-017
+  /api/admin/code-usage:
+    get:
+      operationId: getCodeUsage
+      summary: 코드 사용 관리 조회
+      x-related-requirements:
+      - REQ-018
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-018
+    put:
+      operationId: putCodeUsage
+      summary: 코드 사용 관리 변경
+      x-related-requirements:
+      - REQ-018
+      x-related-fr:
+      - CMN-FR-018
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putCodeUsage contract'
+      - 'auth: verify putCodeUsage contract'
+      - 'validation: verify putCodeUsage contract'
+      - 'business: verify putCodeUsage contract'
+      - 'side-effect: verify putCodeUsage contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-018
+  /api/admin/settings:
+    get:
+      operationId: getSettings
+      summary: 공통 환경설정 조회
+      x-related-requirements:
+      - REQ-019
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-019
+    put:
+      operationId: putSettings
+      summary: 공통 환경설정 변경
+      x-related-requirements:
+      - REQ-019
+      x-related-fr:
+      - CMN-FR-019
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putSettings contract'
+      - 'auth: verify putSettings contract'
+      - 'validation: verify putSettings contract'
+      - 'business: verify putSettings contract'
+      - 'side-effect: verify putSettings contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-019
+  /api/admin/base-years:
+    get:
+      operationId: getBaseYears
+      summary: 기준연도 관리 조회
+      x-related-requirements:
+      - REQ-020
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-020
+    put:
+      operationId: putBaseYears
+      summary: 기준연도 관리 변경
+      x-related-requirements:
+      - REQ-020
+      x-related-fr:
+      - CMN-FR-020
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putBaseYears contract'
+      - 'auth: verify putBaseYears contract'
+      - 'validation: verify putBaseYears contract'
+      - 'business: verify putBaseYears contract'
+      - 'side-effect: verify putBaseYears contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-020
+  /api/admin/file-policies:
+    get:
+      operationId: getFilePolicies
+      summary: 파일정책 관리 조회
+      x-related-requirements:
+      - REQ-021
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-021
+    put:
+      operationId: putFilePolicies
+      summary: 파일정책 관리 변경
+      x-related-requirements:
+      - REQ-021
+      x-related-fr:
+      - CMN-FR-021
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putFilePolicies contract'
+      - 'auth: verify putFilePolicies contract'
+      - 'validation: verify putFilePolicies contract'
+      - 'business: verify putFilePolicies contract'
+      - 'side-effect: verify putFilePolicies contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-021
+  /api/admin/messages:
+    get:
+      operationId: getMessages
+      summary: 메시지 관리 조회
+      x-related-requirements:
+      - REQ-022
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-022
+    put:
+      operationId: putMessages
+      summary: 메시지 관리 변경
+      x-related-requirements:
+      - REQ-022
+      x-related-fr:
+      - CMN-FR-022
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putMessages contract'
+      - 'auth: verify putMessages contract'
+      - 'validation: verify putMessages contract'
+      - 'business: verify putMessages contract'
+      - 'side-effect: verify putMessages contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-022
+  /api/admin/notices:
+    get:
+      operationId: getNotices
+      summary: 공지사항 관리 조회
+      x-related-requirements:
+      - REQ-023
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-023
+    put:
+      operationId: putNotices
+      summary: 공지사항 관리 변경
+      x-related-requirements:
+      - REQ-023
+      x-related-fr:
+      - CMN-FR-023
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putNotices contract'
+      - 'auth: verify putNotices contract'
+      - 'validation: verify putNotices contract'
+      - 'business: verify putNotices contract'
+      - 'side-effect: verify putNotices contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-023
+  /api/admin/helps:
+    get:
+      operationId: getHelps
+      summary: 도움말 관리 조회
+      x-related-requirements:
+      - REQ-024
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-024
+    put:
+      operationId: putHelps
+      summary: 도움말 관리 변경
+      x-related-requirements:
+      - REQ-024
+      x-related-fr:
+      - CMN-FR-024
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putHelps contract'
+      - 'auth: verify putHelps contract'
+      - 'validation: verify putHelps contract'
+      - 'business: verify putHelps contract'
+      - 'side-effect: verify putHelps contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-024
+  /api/admin/manuals:
+    get:
+      operationId: getManuals
+      summary: 매뉴얼 관리 조회
+      x-related-requirements:
+      - REQ-025
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-025
+    put:
+      operationId: putManuals
+      summary: 매뉴얼 관리 변경
+      x-related-requirements:
+      - REQ-025
+      x-related-fr:
+      - CMN-FR-025
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putManuals contract'
+      - 'auth: verify putManuals contract'
+      - 'validation: verify putManuals contract'
+      - 'business: verify putManuals contract'
+      - 'side-effect: verify putManuals contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-025
+  /api/attachments:
+    get:
+      operationId: getAttachments
+      summary: 첨부파일 조회 조회
+      x-related-requirements:
+      - REQ-026
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-052
+  /api/attachments/delete:
+    get:
+      operationId: getAttachmentsDelete
+      summary: 첨부파일 삭제 조회
+      x-related-requirements:
+      - REQ-027
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-053
+    put:
+      operationId: putAttachmentsDelete
+      summary: 첨부파일 삭제 변경
+      x-related-requirements:
+      - REQ-027
+      x-related-fr:
+      - CMN-FR-053
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putAttachmentsDelete contract'
+      - 'auth: verify putAttachmentsDelete contract'
+      - 'validation: verify putAttachmentsDelete contract'
+      - 'business: verify putAttachmentsDelete contract'
+      - 'side-effect: verify putAttachmentsDelete contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-053
+  /api/file-usages:
+    get:
+      operationId: getFileUsages
+      summary: 파일 사용현황 조회
+      x-related-requirements:
+      - REQ-028
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-054
+  /api/excel-templates:
+    get:
+      operationId: getExcelTemplates
+      summary: 업로드 양식 관리 조회
+      x-related-requirements:
+      - REQ-029
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-055
+    put:
+      operationId: putExcelTemplates
+      summary: 업로드 양식 관리 변경
+      x-related-requirements:
+      - REQ-029
+      x-related-fr:
+      - CMN-FR-055
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putExcelTemplates contract'
+      - 'auth: verify putExcelTemplates contract'
+      - 'validation: verify putExcelTemplates contract'
+      - 'business: verify putExcelTemplates contract'
+      - 'side-effect: verify putExcelTemplates contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-055
+  /api/excel-uploads:
+    get:
+      operationId: getExcelUploads
+      summary: 엑셀 업로드 조회
+      x-related-requirements:
+      - REQ-030
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-056
+    post:
+      operationId: postExcelUploads
+      summary: 엑셀 업로드 변경
+      x-related-requirements:
+      - REQ-030
+      x-related-fr:
+      - CMN-FR-056
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify postExcelUploads contract'
+      - 'auth: verify postExcelUploads contract'
+      - 'validation: verify postExcelUploads contract'
+      - 'business: verify postExcelUploads contract'
+      - 'side-effect: verify postExcelUploads contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '202':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-056
+  /api/excel-upload-history:
+    get:
+      operationId: getExcelUploadHistory
+      summary: 업로드 이력 조회
+      x-related-requirements:
+      - REQ-031
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-057
+  /api/excel-upload-errors:
+    get:
+      operationId: getExcelUploadErrors
+      summary: 업로드 오류 관리 조회
+      x-related-requirements:
+      - REQ-032
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-058
+  /api/excel-downloads:
+    get:
+      operationId: getExcelDownloads
+      summary: 엑셀 다운로드 조회
+      x-related-requirements:
+      - REQ-033
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-059
+  /api/privacy-fields:
+    get:
+      operationId: getPrivacyFields
+      summary: 개인정보 항목 관리 조회
+      x-related-requirements:
+      - REQ-034
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-071
+    put:
+      operationId: putPrivacyFields
+      summary: 개인정보 항목 관리 변경
+      x-related-requirements:
+      - REQ-034
+      x-related-fr:
+      - CMN-FR-071
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putPrivacyFields contract'
+      - 'auth: verify putPrivacyFields contract'
+      - 'validation: verify putPrivacyFields contract'
+      - 'business: verify putPrivacyFields contract'
+      - 'side-effect: verify putPrivacyFields contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-071
+  /api/privacy-permissions:
+    get:
+      operationId: getPrivacyPermissions
+      summary: 개인정보 조회권한 조회
+      x-related-requirements:
+      - REQ-035
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-072
+    put:
+      operationId: putPrivacyPermissions
+      summary: 개인정보 조회권한 변경
+      x-related-requirements:
+      - REQ-035
+      x-related-fr:
+      - CMN-FR-072
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putPrivacyPermissions contract'
+      - 'auth: verify putPrivacyPermissions contract'
+      - 'validation: verify putPrivacyPermissions contract'
+      - 'business: verify putPrivacyPermissions contract'
+      - 'side-effect: verify putPrivacyPermissions contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-072
+  /api/privacy-access-logs:
+    get:
+      operationId: getPrivacyAccessLogs
+      summary: 개인정보 처리이력 조회
+      x-related-requirements:
+      - REQ-036
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-073
+  /api/sessions/active:
+    get:
+      operationId: getSessionsActive
+      summary: 접속현황 조회 조회
+      x-related-requirements:
+      - REQ-037
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-074
+    put:
+      operationId: putSessionsActive
+      summary: 접속현황 조회 변경
+      x-related-requirements:
+      - REQ-037
+      x-related-fr:
+      - CMN-FR-074
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putSessionsActive contract'
+      - 'auth: verify putSessionsActive contract'
+      - 'validation: verify putSessionsActive contract'
+      - 'business: verify putSessionsActive contract'
+      - 'side-effect: verify putSessionsActive contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-074
+  /api/session-termination-logs:
+    get:
+      operationId: getSessionTerminationLogs
+      summary: 로그아웃·만료 이력 조회
+      x-related-requirements:
+      - REQ-038
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-075
+  /api/business-audit-logs:
+    get:
+      operationId: getBusinessAuditLogs
+      summary: 업무처리 로그 조회
+      x-related-requirements:
+      - REQ-039
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-076
+  /api/sensitive-access-logs:
+    get:
+      operationId: getSensitiveAccessLogs
+      summary: 중요정보 조회 로그 조회
+      x-related-requirements:
+      - REQ-040
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-077
+  /api/permission-audit-logs:
+    get:
+      operationId: getPermissionAuditLogs
+      summary: 권한변경 로그 조회
+      x-related-requirements:
+      - REQ-041
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-078
+  /api/batch-definitions:
+    get:
+      operationId: getBatchDefinitions
+      summary: 배치 정의 관리 조회
+      x-related-requirements:
+      - REQ-042
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-079
+    put:
+      operationId: putBatchDefinitions
+      summary: 배치 정의 관리 변경
+      x-related-requirements:
+      - REQ-042
+      x-related-fr:
+      - CMN-FR-079
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify putBatchDefinitions contract'
+      - 'auth: verify putBatchDefinitions contract'
+      - 'validation: verify putBatchDefinitions contract'
+      - 'business: verify putBatchDefinitions contract'
+      - 'side-effect: verify putBatchDefinitions contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-079
+  /api/batch-executions:
+    get:
+      operationId: getBatchExecutions
+      summary: 배치 실행 관리 조회
+      x-related-requirements:
+      - REQ-043
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-080
+    post:
+      operationId: postBatchExecutions
+      summary: 배치 실행 관리 변경
+      x-related-requirements:
+      - REQ-043
+      x-related-fr:
+      - CMN-FR-080
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify postBatchExecutions contract'
+      - 'auth: verify postBatchExecutions contract'
+      - 'validation: verify postBatchExecutions contract'
+      - 'business: verify postBatchExecutions contract'
+      - 'side-effect: verify postBatchExecutions contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '202':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-080
+  /api/batch-results:
+    get:
+      operationId: getBatchResults
+      summary: 배치 결과 조회 조회
+      x-related-requirements:
+      - REQ-044
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-081
+  /api/batch-retries:
+    get:
+      operationId: getBatchRetries
+      summary: 배치 오류 재처리 조회
+      x-related-requirements:
+      - REQ-045
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/q'
+      - $ref: '#/components/parameters/from'
+      - $ref: '#/components/parameters/to'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-082
+    post:
+      operationId: postBatchRetries
+      summary: 배치 오류 재처리 변경
+      x-related-requirements:
+      - REQ-045
+      x-related-fr:
+      - CMN-FR-082
+      x-business-rules:
+      - 권한, 데이터범위, 기간 조건을 서버에서 검증한다.
+      - 변경 전후 값, 처리자, 일시, 사유를 감사 이력으로 남긴다.
+      x-side-effects:
+      - PostgreSQL 상태 변경
+      - audit_log 기록
+      x-required-tests:
+      - 권한 없는 요청은 403 ApiResponse envelope를 반환한다.
+      - 저장 후 재조회 시 값이 유지된다.
+      - 'happy: verify postBatchRetries contract'
+      - 'auth: verify postBatchRetries contract'
+      - 'validation: verify postBatchRetries contract'
+      - 'business: verify postBatchRetries contract'
+      - 'side-effect: verify postBatchRetries contract'
+      x-state-transitions:
+      - REQUESTED -> VALIDATED -> COMMITTED 또는 REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '202':
+          description: 변경 접수 또는 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-related-source-ids:
+      - CMN-FR-082
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: ACADEMY_SESSION
+  parameters:
+    page:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+      required: false
+    size:
+      name: size
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 500
+      required: false
+    sort:
+      name: sort
+      in: query
+      schema:
+        type: string
+      required: false
+    q:
+      name: q
+      in: query
+      schema:
+        type: string
+      required: false
+    from:
+      name: from
+      in: query
+      schema:
+        type: string
+        format: date
+      required: false
+    to:
+      name: to
+      in: query
+      schema:
+        type: string
+        format: date
+      required: false
+  schemas:
+    ApiResponse:
+      type: object
+      required:
+      - success
+      - data
+      - error
+      - request_id
+      properties:
+        success:
+          type: boolean
+        data:
+          nullable: true
+        error:
+          $ref: '#/components/schemas/ApiError'
+          nullable: true
+        request_id:
+          type: string
+        pagination:
+          type: object
+          nullable: true
+          properties:
+            page:
+              type: integer
+            size:
+              type: integer
+            total_elements:
+              type: integer
+            total_pages:
+              type: integer
+    ApiError:
+      type: object
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        details:
+          type: array
+          items:
+            type: object
+          nullable: true
+    UserSummary:
+      type: object
+      properties:
+        user_id:
+          type: string
+        employee_no:
+          type: string
+        display_name:
+          type: string
+    AuditLog:
+      type: object
+      properties:
+        audit_id:
+          type: string
+        audit_type:
+          type: string
+        request_id:
+          type: string
+x-requirement-registry:
+  canonical_ids: *id001
+  source_ids:
+  - CMN-FR-001
+  - CMN-FR-002
+  - CMN-FR-003
+  - CMN-FR-004
+  - CMN-FR-005
+  - CMN-FR-006
+  - CMN-FR-007
+  - CMN-FR-008
+  - CMN-FR-009
+  - CMN-FR-010
+  - CMN-FR-011
+  - CMN-FR-012
+  - CMN-FR-013
+  - CMN-FR-014
+  - CMN-FR-015
+  - CMN-FR-016
+  - CMN-FR-017
+  - CMN-FR-018
+  - CMN-FR-019
+  - CMN-FR-020
+  - CMN-FR-021
+  - CMN-FR-022
+  - CMN-FR-023
+  - CMN-FR-024
+  - CMN-FR-025
+  - CMN-FR-052
+  - CMN-FR-053
+  - CMN-FR-054
+  - CMN-FR-055
+  - CMN-FR-056
+  - CMN-FR-057
+  - CMN-FR-058
+  - CMN-FR-059
+  - CMN-FR-071
+  - CMN-FR-072
+  - CMN-FR-073
+  - CMN-FR-074
+  - CMN-FR-075
+  - CMN-FR-076
+  - CMN-FR-077
+  - CMN-FR-078
+  - CMN-FR-079
+  - CMN-FR-080
+  - CMN-FR-081
+  - CMN-FR-082
+  ssot: requirement-registry.json
