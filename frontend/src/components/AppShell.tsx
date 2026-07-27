@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { appRoutes } from "../routes";
 
 const groupHints: Record<string, string> = {
@@ -19,6 +19,7 @@ const groups = Array.from(new Set(appRoutes.map((route) => route.group)));
 
 export function AppShell() {
   const location = useLocation();
+  const navigate = useNavigate();
   const activeRoute = appRoutes.find(
     (route) => route.path === location.pathname,
   );
@@ -102,7 +103,13 @@ export function AppShell() {
               <div className="hidden rounded-md border bg-white px-3 py-1.5 text-sm text-slate-500 shadow-xs sm:block">
                 /api 상대경로
               </div>
-              <button className="rounded-md border bg-white px-3 py-1.5 text-sm font-medium text-slate-700 shadow-xs transition-all duration-200 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-academy-blue/40">
+              <button
+                className="rounded-md border bg-white px-3 py-1.5 text-sm font-medium text-slate-700 shadow-xs transition-all duration-200 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-academy-blue/40"
+                onClick={() => {
+                  localStorage.removeItem("academy.authenticated");
+                  navigate("/login", { replace: true });
+                }}
+              >
                 로그아웃
               </button>
             </div>

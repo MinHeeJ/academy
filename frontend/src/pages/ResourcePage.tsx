@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { apiCommand, apiGet, PageResponse } from "../api/client";
 import { ConfirmReasonDialog } from "../components/ConfirmReasonDialog";
 import {
@@ -231,6 +231,7 @@ function AsyncImpactPanel({ path }: { path: string }) {
 
 export function ResourcePage({ routePath }: { routePath?: string }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const currentPath = routePath ?? location.pathname;
   const route = useMemo(
     () => appRoutes.find((candidate) => candidate.path === currentPath),
@@ -254,6 +255,11 @@ export function ResourcePage({ routePath }: { routePath?: string }) {
       `${apiPath(route.path)}${keyword ? `?keyword=${encodeURIComponent(keyword)}` : ""}`,
     );
     if (!result.success) {
+      if (result.error?.code === "401") {
+        localStorage.removeItem("academy.authenticated");
+        navigate("/login", { replace: true });
+        return;
+      }
       setState(result.error?.code === "403" ? "permission" : "error");
       return;
     }
@@ -279,6 +285,10 @@ export function ResourcePage({ routePath }: { routePath?: string }) {
       reason || "화면 처리",
     );
     setState(result.success ? "success" : "error");
+    if (!result.success && result.error?.code === "401") {
+      navigate("/login", { replace: true });
+      return;
+    }
     if (result.success) void load();
   }
 
