@@ -30,6 +30,7 @@ export function LoginPage() {
       setError(result.error?.message ?? "로그인 오류");
       return;
     }
+    localStorage.setItem("academy.authenticated", "true");
     setSuccess(true);
     navigate("/admin/users");
   }

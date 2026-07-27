@@ -17,6 +17,9 @@ export async function apiGet(path: string): Promise<ApiResponse<PageResponse>> {
     headers: { "X-Role-Code": "R09" },
   });
   if (!response.ok) {
+    if (response.status === 401) {
+      localStorage.removeItem("academy.authenticated");
+    }
     return {
       success: false,
       error: {
@@ -41,6 +44,9 @@ export async function apiCommand(
     body: JSON.stringify({ values, reason }),
   });
   if (!response.ok) {
+    if (response.status === 401) {
+      localStorage.removeItem("academy.authenticated");
+    }
     return {
       success: false,
       error: {
@@ -63,6 +69,9 @@ export async function login(
     body: JSON.stringify({ userId, password }),
   });
   if (!response.ok) {
+    if (response.status === 401) {
+      localStorage.removeItem("academy.authenticated");
+    }
     return {
       success: false,
       error: {
