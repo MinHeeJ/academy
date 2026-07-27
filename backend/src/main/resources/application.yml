@@ -1,0 +1,15 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: common-foundation
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://database:5432/academy_common}
+    username: ${SPRING_DATASOURCE_USERNAME:academy}
+    password: ${SPRING_DATASOURCE_PASSWORD:academy_password}
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
