@@ -11,10 +11,40 @@ export type PageResponse = {
   total: number;
 };
 
+const SESSION_STORAGE_KEY = "academy.sessionId";
+const ROLE_STORAGE_KEY = "academy.roleCode";
+
+function storedValue(key: string) {
+  if (typeof window === "undefined") return "";
+  return window.localStorage.getItem(key) ?? "";
+}
+
+function authHeaders(contentType?: string) {
+  const headers: Record<string, string> = {
+    "X-Role-Code": storedValue(ROLE_STORAGE_KEY) || "R09",
+  };
+  const sessionId = storedValue(SESSION_STORAGE_KEY);
+  if (contentType) headers["Content-Type"] = contentType;
+  if (sessionId) headers.Authorization = `Bearer ${sessionId}`;
+  return headers;
+}
+
+function persistSession(data: Record<string, unknown> | undefined) {
+  if (typeof window === "undefined" || !data) return;
+  const sessionId = data.sessionId;
+  const roleCode = data.roleCode;
+  if (typeof sessionId === "string" && sessionId.trim()) {
+    window.localStorage.setItem(SESSION_STORAGE_KEY, sessionId);
+  }
+  if (typeof roleCode === "string" && roleCode.trim()) {
+    window.localStorage.setItem(ROLE_STORAGE_KEY, roleCode);
+  }
+}
+
 export async function apiGet(path: string): Promise<ApiResponse<PageResponse>> {
   const response = await fetch(path, {
     credentials: "include",
-    headers: { "X-Role-Code": "R09" },
+    headers: authHeaders(),
   });
   if (!response.ok) {
     return {
@@ -37,7 +67,7 @@ export async function apiCommand(
   const response = await fetch(path, {
     method,
     credentials: "include",
-    headers: { "Content-Type": "application/json", "X-Role-Code": "R09" },
+    headers: authHeaders("application/json"),
     body: JSON.stringify({ values, reason }),
   });
   if (!response.ok) {
@@ -71,5 +101,7 @@ export async function login(
       },
     };
   }
-  return response.json();
+  const result = await response.json();
+  persistSession(result.data);
+  return result;
 }
